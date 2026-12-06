@@ -1,4 +1,4 @@
-# Registro de decisões
+﻿# Registro de decisões
 
 ## D-01 - Linguagem e escopo da S1
 - **Data:** 15/09/2026
@@ -86,7 +86,7 @@
 - **Alternativas consideradas:** (a) nunca enviar nada e so alertar localmente; (b) intent de SMS que exige toque do usuario; (c) servidor/nuvem de alertas.
 - **Motivo:** (a) e (b) falham exatamente no caso de uso (trabalhador inconsciente nao toca em nada); (c) violaria a tese de soberania e a LGPD. SMS usa a rede da operadora, nao ha servidor intermediario nem conexao IP do app, e o destinatario e escolhido pelo titular do dado. Contatos e nome ficam cifrados em repouso (AES-GCM, chave no Keystore).
 - **Consequencias:** A inspecao de trafego IP continua mostrando zero envio. O relatorio deve declarar que a posicao sai por SMS apenas neste fluxo, que o conteudo e ASCII sem dado alem de nome, hora e coordenada, e que a rede de SMS nao e cifrada fim a fim (modelo de ameaca, Cap. 9). Cenarios simulados e o "modo ensaio" nunca enviam SMS. Sem contatos ou sem permissao, o app registra "alerta NAO enviado" em vez de falhar em silencio.
-- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-12 - Motor deterministico por assinatura de queda (SignatureRuleEngine)
 - **Data:** 02/12/2026
@@ -94,7 +94,7 @@
 - **Alternativas consideradas:** manter o limiar de uma amostra do `RuleEngine`; usar o `LocalEngine`; calcular a imobilidade sobre as leituras reescritas pelo WLS.
 - **Motivo:** O limiar de uma amostra perde a queda se essa unica amostra for descartada (tabela de sensibilidade: 0/10 com 10% de perda) e dispara em qualquer batida. Reescrever a janela pelo WLS foi descartado: com v GNSS fixando v' = 0 o ajuste forca |a| -> g e apaga a variancia que mede a imobilidade; por isso a reconciliacao entra como filtro de erro grosseiro e as estatisticas usam as leituras brutas sobreviventes. Pico isolado sem queda livre e sem vizinhos elevados e tratado como erro de sensor.
 - **Consequencias:** A decisao sai ~2,1 s apos o impacto (0,6 s de acomodacao + 1,5 s de imobilidade). Limiares (28 / 18 m/s2, 4 m/s2, variancia 0,6) sao de partida e precisam ser calibrados com quedas reais; o relatorio deve dizer que os cenarios sinteticos nao os validam. `AgentLoop` ganhou janela e limiar de corroboracao configuraveis (padrao inalterado: 10 amostras, 20 m/s2).
-- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-13 - Fluxo de confirmacao "voce esta bem?"
 - **Data:** 02/12/2026
@@ -102,7 +102,7 @@
 - **Alternativas consideradas:** dialogo dentro da MainActivity; temporizador na Activity.
 - **Motivo:** A queda real ocorre com o aparelho no bolso e a tela bloqueada; um dialogo na Activity nao aparece e um temporizador na Activity morre com ela. Parar o monitoramento durante a confirmacao dispara o alerta em vez de engolir o acidente.
 - **Consequencias:** Limitacao declarada: se o processo for morto pelo sistema durante a contagem, o alerta nao sai (START_STICKY recria o servico, mas nao a contagem). Android 14 exige permitir "tela cheia" nas configuracoes do app para o aviso sobre o bloqueio.
-- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-14 - Correcoes na aquisicao e no servico
 - **Data:** 02/12/2026
@@ -110,7 +110,7 @@
 - **Alternativas consideradas:** manter o comportamento anterior.
 - **Motivo:** (1) o Android reaproveita o objeto do evento; (2) um impacto dura 20 a 60 ms e a leitura de "ultimo evento" a 50 Hz pode pular o pico; (3) `getSpeedAccuracyMetersPerSecond()` devolve 0 quando nao informado, o que daria peso infinito ao GNSS no WLS; (4) "WithFixedDelay" soma a execucao ao periodo e deriva; (5) os sensores continuavam ligados apos parar; (6) o WakeLock de 35 min existia para o ensaio e faria o detector parar sozinho; (8) dado pessoal cifrado com chave do Keystore nao e restauravel de qualquer forma. (9) chaves do Android Keystore exigem cifragem randomizada e rejeitam IV fornecido pelo chamador (`Caller-provided IV not permitted`): a cifra original so funcionava na JVM, onde caia numa chave em memoria; no aparelho, nenhum contato nem nome de operador era gravado. O fallback silencioso para chave efemera tambem foi removido do caminho do aparelho, pois tornaria os dados ilegiveis apos reiniciar o app.
 - **Consequencias:** O retem-pico enviesa levemente |a| para cima em caminhada (maximo de poucos eventos por leitura). A bateria sofre mais com o WakeLock continuo; `PowerPolicy` (Anexo H) nao foi implementada.
-- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-15 - Tabela de tarefas medida e laboratorio de cenarios
 - **Data:** 02/12/2026
@@ -118,7 +118,7 @@
 - **Alternativas consideradas:** manter a tabela estatica; testar somente com quedas reais.
 - **Motivo:** "Ci medido, nao afirmado" (Cap. 6); quedas reais sao dificeis de repetir e perigosas, e os cenarios tornam o ensaio reproduzivel (Cap. 5).
 - **Consequencias:** Ci = maximo observado (estimativa conservadora, nao prova de WCET); analise uniprocessador sem bloqueio. Os cenarios sao aproximacoes fisicas, nao dados reais, e devem ser rotulados como simulacao no relatorio e na apresentacao. Corrigido tambem `LeaderClusterer.predict()` (distancia infinita sem cluster aprendido lancava excecao).
-- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-16 - Catalogo de ferramentas JSON, validador de saida e motor com modelo substituivel
 - **Data:** 06/12/2026
@@ -126,7 +126,7 @@
 - **Alternativas consideradas:** LiteRT-LM com modelo de linguagem (D-06); manter o `LocalEngine` stub.
 - **Motivo:** sem modelo que rode, "desligar o modelo em execucao" e a comparacao da Cap. 10 nao tinham significado. Um LLM nao cabia no prazo e nao e versionavel; a regressao logistica treina no aparelho em ~1 s a partir das sementes de ajuste.
 - **Consequencias:** nao e um modelo de linguagem; a abstencao e por limiar (p entre 0,35 e 0,65), nao calibrada por predicao conforme. O arquivo do modelo nao e versionado: e gerado pelo botao "Ligar modelo". O `LocalEngine` antigo continua so como stub do teste de contrato.
-- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-17 - Malha termica
 - **Data:** 06/12/2026
@@ -134,7 +134,7 @@
 - **Alternativas consideradas:** `PowerManager.getThermalHeadroom` (API 30+ e nem todo fabricante implementa); reduzir apenas a UI.
 - **Motivo:** requisito "Aquecimento" e "Protecao do aparelho"; o modelo e acessorio e e o primeiro a sair; 20 Hz ainda pegam o impacto e a janela de 1,5 s.
 - **Consequencias:** na demonstracao o aquecimento e simulado (deslocamento somado a leitura real, rotulado). A curva malha aberta x fechada do relatorio vem de uma planta termica simulada (tau = 120 s), nao de medicao.
-- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-18 - Frota por HTTP minimo na rede local
 - **Data:** 06/12/2026
@@ -142,7 +142,7 @@
 - **Alternativas consideradas:** Wi-Fi Direct/Nearby (mais codigo e permissoes), MQTT (precisa de broker).
 - **Motivo:** o enunciado pede transporte HTTP minimo; a rede da universidade isola clientes, por isso um aparelho abre o ponto de acesso.
 - **Consequencias:** o alerta entre nos leva posicao em claro dentro da rede local (registrar no modelo de ameaca). Deriva medida em teste com sockets reais em localhost (deriva injetada); com aparelhos reais o numero vem da tela.
-- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-19 - Ensaio cego e speedup medido
 - **Data:** 06/12/2026
@@ -150,7 +150,7 @@
 - **Alternativas consideradas:** manter o `AmdahlLawTest` teorico (P arbitrado); dados reais de queda (nao ha).
 - **Motivo:** o enunciado pede metricas nos dois motores e speedup medido com dispersao.
 - **Consequencias:** os dados sao sinteticos; o "cego" e de separacao (o modelo nunca viu as sementes de avaliacao), nao de origem. O speedup do relatorio foi medido no computador de desenvolvimento (4 nucleos); o botao "Medir speedup" repete no aparelho.
-- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
 
 ## D-20 - Veto fisico do modelo e localizacao do SMS no aparelho real
 - **Data:** 06/12/2026
@@ -158,4 +158,4 @@
 - **Alternativas consideradas:** subir o limiar de probabilidade do modelo; retreinar com dados de manuseio (nao ha dados reais); desligar o modelo no aparelho.
 - **Motivo:** no teste com o moto g54, girar/apoiar o celular gerava alertas e o SMS saiu com posicao longe da real.
 - **Consequencias:** ensaio cego do app passa a 0 falsos positivos e sensibilidade 61,9 % (antes 10 FP e 74,6 %). `FieldVetoTest` cobre o caso de manuseio. Precisao do GPS em campo ainda a confirmar no aparelho.
-- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **confirmado por Luiza Goulart Silva em 06/12/2026**.
