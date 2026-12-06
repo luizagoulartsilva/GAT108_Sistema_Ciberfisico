@@ -6,6 +6,9 @@ import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.BatteryManager;
+import android.os.Build;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
 import android.location.Location;
@@ -19,13 +22,16 @@ import androidx.core.app.NotificationCompat;
 import br.ufla.gat108.domain.Fix;
 import br.ufla.gat108.domain.Track;
 import br.ufla.gat108.platform.AndroidMonitorCallbacks;
+import br.ufla.gat108.cooperation.FleetNode;
 import br.ufla.gat108.platform.AppSettings;
 import br.ufla.gat108.realtime.Profiler;
+import br.ufla.gat108.realtime.ThermalGovernor;
 import br.ufla.gat108.safety.MonitorSnapshot;
 import br.ufla.gat108.safety.SafetyRuntime;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 
@@ -42,8 +48,13 @@ public class SensorService extends Service {
 
     private static final String CHANNEL_ID = "SensorServiceChannel";
     private static final int NOTIFICATION_ID = 101;
-    private static final long T1_PERIOD_MS = 20L;
     private static final long T3_PERIOD_MS = 100L;
+    private static final long THERMAL_PERIOD_MS = 2_000L;
+
+    /** Período atual de T1: 20 ms nominal, reconfigurado pela malha térmica (40/50 ms ao aquecer). */
+    private static volatile long t1PeriodMs = 20L;
+    private ScheduledFuture<?> t1Future;
+    private Runnable t1Body;
 
     private static volatile SensorService instance;
     private static AcquisitionStats stats = new AcquisitionStats();
@@ -68,6 +79,10 @@ public class SensorService extends Service {
 
     public static boolean isRunning() {
         return instance != null;
+    }
+
+    public static long currentT1PeriodMs() {
+        return t1PeriodMs;
     }
 
     private static ThreadFactory factory(String name, int androidPriority) {
@@ -99,6 +114,8 @@ public class SensorService extends Service {
         createNotificationChannel();
         startForeground(NOTIFICATION_ID, createNotification());
 
+        runtime.init(getFilesDir(), Build.MODEL);
+        t1PeriodMs = ThermalGovernor.Level.NORMAL.t1PeriodMs;
         runtime.monitor().setCallbacks(new AndroidMonitorCallbacks(this));
         runtime.monitor().setTimeoutMs(new AppSettings(this).timeoutMs());
         runtime.monitor().start(System.currentTimeMillis());
@@ -131,12 +148,12 @@ public class SensorService extends Service {
         final Profiler profiler = runtime.profiler();
 
         // T1 — aquisição a 50 Hz. scheduleAtFixedRate mantém o período nominal (o "WithFixedDelay" original
-        // somava o tempo de execução ao período e derivava).
+        // somava o tempo de execução ao período e derivava). O período é reconfigurado pela malha térmica.
         acquisitionExecutor = Executors.newSingleThreadScheduledExecutor(factory("T1-acquisition", Process.THREAD_PRIORITY_URGENT_DISPLAY));
-        acquisitionExecutor.scheduleAtFixedRate(() -> {
+        t1Body = () -> {
             long start = System.nanoTime();
             try {
-                profiler.recordRelease("T1 Aquisição", start, T1_PERIOD_MS * 1_000_000L);
+                profiler.recordRelease("T1 Aquisição", start, t1PeriodMs * 1_000_000L);
                 Fix fix = acquisition.acquire();
                 if (runtime.appendReal(fix)) {
                     stats.recordSample(fix.timestampMillis());
@@ -146,7 +163,8 @@ public class SensorService extends Service {
             } finally {
                 profiler.recordExecution("T1 Aquisição", System.nanoTime() - start);
             }
-        }, 0, T1_PERIOD_MS, TimeUnit.MILLISECONDS);
+        };
+        t1Future = acquisitionExecutor.scheduleAtFixedRate(t1Body, 0, t1PeriodMs, TimeUnit.MILLISECONDS);
 
         // T3 — agente a 10 Hz.
         agentExecutor = Executors.newSingleThreadScheduledExecutor(factory("T3-agent", Process.THREAD_PRIORITY_DEFAULT));
@@ -164,6 +182,49 @@ public class SensorService extends Service {
                 // o monitor já isola falhas; isto protege o executor
             }
         }, 0, T3_PERIOD_MS, TimeUnit.MILLISECONDS);
+
+        // Malha térmica: lê a temperatura da bateria a cada 2 s e reconfigura T1 e o modelo.
+        agentExecutor.scheduleAtFixedRate(this::thermalTick, 1_000, THERMAL_PERIOD_MS, TimeUnit.MILLISECONDS);
+
+        // Nó da frota (servidor HTTP local). Fora da thread principal.
+        FleetNode fleet = runtime.fleet();
+        if (fleet != null) {
+            new Thread(() -> {
+                try {
+                    fleet.start();
+                } catch (Exception e) {
+                    runtime.monitor().note("Frota: não foi possível abrir a porta " + FleetNode.DEFAULT_PORT + " (" + e.getMessage() + ")",
+                            System.currentTimeMillis());
+                }
+            }, "fleet-start").start();
+        }
+    }
+
+    private void thermalTick() {
+        try {
+            Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            int tenths = battery != null ? battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE) : Integer.MIN_VALUE;
+            if (tenths == Integer.MIN_VALUE) {
+                return;
+            }
+            ThermalGovernor.Level lv = runtime.thermalStep(tenths / 10.0, System.currentTimeMillis());
+            if (lv.t1PeriodMs != t1PeriodMs) {
+                reschedulT1(lv.t1PeriodMs);
+            }
+        } catch (Throwable ignored) {
+            // a malha térmica é proteção; sua falha não pode parar a aquisição
+        }
+    }
+
+    private synchronized void reschedulT1(long periodMs) {
+        if (acquisitionExecutor == null || acquisitionExecutor.isShutdown() || t1Body == null) {
+            return;
+        }
+        if (t1Future != null) {
+            t1Future.cancel(false);
+        }
+        t1PeriodMs = periodMs;
+        t1Future = acquisitionExecutor.scheduleAtFixedRate(t1Body, periodMs, periodMs, TimeUnit.MILLISECONDS);
     }
 
     private void createNotificationChannel() {
@@ -178,7 +239,7 @@ public class SensorService extends Service {
     }
 
     private Notification createNotification() {
-        return buildNotification("Monitoramento 50 Hz ativo", stats.getFormattedSummary());
+        return buildNotification("Monitoramento ativo", stats.getFormattedSummary());
     }
 
     private Notification buildNotification(String title, String text) {
@@ -219,6 +280,10 @@ public class SensorService extends Service {
         if (agentExecutor != null) {
             agentExecutor.shutdownNow();
         }
+        if (runtime.fleet() != null) {
+            runtime.fleet().stop();
+        }
+        runtime.modelEngine().setPaused(false, "");
         runtime.stopScenario();
         runtime.monitor().stop(System.currentTimeMillis());
         if (wakeLock != null && wakeLock.isHeld()) {

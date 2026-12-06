@@ -26,6 +26,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import br.ufla.gat108.acquisition.AcquisitionStats;
+import br.ufla.gat108.agent.AgentLoop;
+import br.ufla.gat108.agent.FallModel;
+import br.ufla.gat108.agent.FallModelEngine;
+import br.ufla.gat108.cooperation.FleetNode;
+import br.ufla.gat108.realtime.ThermalGovernor;
+import br.ufla.gat108.simulation.BlindTrial;
+import br.ufla.gat108.simulation.SpeedupBenchmark;
 import br.ufla.gat108.acquisition.SensorService;
 import br.ufla.gat108.databinding.ActivityMainBinding;
 import br.ufla.gat108.domain.Fix;
@@ -45,9 +52,13 @@ import br.ufla.gat108.safety.SafetyRuntime;
 import br.ufla.gat108.simulation.ScenarioKind;
 import br.ufla.gat108.ui.CheckInActivity;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Painel de operação. Tudo o que aparece aqui vem do pipeline real (SafetyRuntime): estado do monitor, sinal do
@@ -73,6 +84,10 @@ public class MainActivity extends AppCompatActivity {
     private boolean checkInLaunched;
     private int uiTick;
     private boolean bindingTimeout;
+    /** Trabalho pesado ou de rede (treino, ensaio, speedup, frota) — nunca na thread da tela. */
+    private final ExecutorService bg = Executors.newSingleThreadExecutor();
+    private volatile String validationText = "Nenhum ensaio executado nesta sessão.";
+    private volatile String fleetResult = "";
 
     private final Runnable uiRunnable = new Runnable() {
         @Override
@@ -95,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        runtime.init(getFilesDir(), Build.MODEL);
         secure = new SecureStore(this);
         settings = new AppSettings(this);
         contactStore = new ContactStore(this);
@@ -103,6 +119,10 @@ public class MainActivity extends AppCompatActivity {
         setupServiceButton();
         setupLab();
         setupContacts();
+        setupAgentCard();
+        setupThermalCard();
+        setupFleetCard();
+        setupValidationCard();
         binding.btnClearLog.setOnClickListener(v -> runtime.monitor().clearLog());
         requestRequiredPermissions();
     }
@@ -227,6 +247,204 @@ public class MainActivity extends AppCompatActivity {
             runtime.monitor().note("[SIMULAÇÃO] " + kind.label() + " — esperado: "
                     + (kind.expectsCheckIn() ? "abrir a confirmação \"você está bem?\"" : "NENHUM alerta"), System.currentTimeMillis());
         }
+    }
+
+    // ------------------------------------------------------------------ agente / modelo (Cap. 8)
+
+    private void setupAgentCard() {
+        binding.btnModelOn.setOnClickListener(v -> {
+            binding.btnModelOn.setEnabled(false);
+            bg.submit(() -> {
+                String msg = runtime.installModel();
+                uiHandler.post(() -> {
+                    binding.btnModelOn.setEnabled(true);
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                });
+            });
+        });
+        binding.btnModelOff.setOnClickListener(v ->
+                Toast.makeText(this, runtime.removeModel(), Toast.LENGTH_LONG).show());
+    }
+
+    private void renderAgentCard() {
+        FallModelEngine me = runtime.modelEngine();
+        FallModel m = me.currentModel();
+        AgentLoop agent = runtime.monitor().agent();
+        StringBuilder sb = new StringBuilder();
+        if (m == null) {
+            sb.append("Modelo: DESLIGADO (arquivo ausente) → decide o RuleEngine (assinatura)\n");
+        } else if (me.isPaused()) {
+            sb.append("Modelo: PAUSADO por ").append(me.pauseReason()).append(" → decide o RuleEngine\n");
+        } else {
+            sb.append(String.format(Locale.US, "Modelo: LIGADO · treinado %s · %d exemplos · limiar %.2f\n",
+                    m.trainedAt(), m.trainSamples(), m.fallThreshold()));
+        }
+        sb.append(String.format(Locale.US, "Orçamento de latência do modelo: %d ms\n", agent.getBudgetMs()));
+        sb.append("Motor   chamadas válidas inválid. estouros absten. quedas  t méd\n");
+        for (Map.Entry<String, AgentLoop.EngineStats> e : agent.statsSnapshot().entrySet()) {
+            AgentLoop.EngineStats st = e.getValue();
+            String name = e.getKey().length() > 7 ? e.getKey().substring(0, 7) : e.getKey();
+            sb.append(String.format(Locale.US, "%-7s %8d %7d %8d %8d %7d %6d %5.2f ms\n",
+                    name, st.calls, st.valid, st.invalid, st.timeouts, st.abstentions, st.falls, st.meanMs()));
+        }
+        binding.tvModelStatus.setText(sb.toString().trim());
+
+        AgentLoop.Trace t = agent.lastTrace();
+        StringBuilder j = new StringBuilder();
+        j.append("Última chamada (").append(t.engine()).append(", ")
+                .append(String.format(Locale.US, "%.2f ms", t.latencyMs())).append(t.valid() ? ", VÁLIDA" : ", INVÁLIDA").append("):\n");
+        j.append(t.rawOutput() == null || t.rawOutput().isEmpty() ? "—" : t.rawOutput());
+        if (t.error() != null) {
+            j.append("\nMotivo: ").append(t.error());
+        }
+        if (t.note() != null && !t.note().isEmpty()) {
+            j.append("\nObs.: ").append(t.note());
+        }
+        if (t.shadowOutput() != null) {
+            j.append("\nÀ sombra (").append(t.shadowEngine()).append("): ").append(t.shadowOutput());
+        }
+        binding.tvAgentJson.setText(j.toString());
+    }
+
+    // ------------------------------------------------------------------ malha térmica
+
+    private void setupThermalCard() {
+        binding.btnHeatSim.setOnClickListener(v -> {
+            runtime.setHeatingSim(true);
+            runtime.monitor().note("[SIMULAÇÃO] Aquecimento: +1 °C a cada 2 s sobre a leitura real da bateria", System.currentTimeMillis());
+        });
+        binding.btnHeatReset.setOnClickListener(v -> {
+            runtime.setHeatingSim(false);
+            runtime.monitor().note("[SIMULAÇÃO] Aquecimento desligado: deslocamento cai 1 °C a cada 2 s", System.currentTimeMillis());
+        });
+    }
+
+    private void renderThermalCard(boolean running) {
+        ThermalGovernor g = runtime.thermal();
+        if (!running || Double.isNaN(g.lastTemp())) {
+            binding.tvThermal.setText("Inicie o monitoramento para ler a temperatura da bateria.");
+            return;
+        }
+        ThermalGovernor.Level lv = g.level();
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format(Locale.US, "Temperatura: %.1f °C (simulado +%.0f °C)\nNível: %s · T1 = %d ms (%.0f Hz) · modelo %s\n",
+                g.lastTemp(), runtime.thermalSimOffsetC(), lv, SensorService.currentT1PeriodMs(),
+                1000.0 / SensorService.currentT1PeriodMs(), lv.modelAllowed ? "liberado" : "PAUSADO"));
+        List<ThermalGovernor.Sample> h = g.history();
+        int from = Math.max(0, h.size() - 8);
+        sb.append("Últimas leituras (°C → T1 ms): ");
+        for (int i = from; i < h.size(); i++) {
+            sb.append(String.format(Locale.US, "%.1f→%d  ", h.get(i).tempC(), h.get(i).level().t1PeriodMs));
+        }
+        binding.tvThermal.setText(sb.toString().trim());
+    }
+
+    // ------------------------------------------------------------------ frota
+
+    private void setupFleetCard() {
+        binding.btnFleetSync.setOnClickListener(v -> {
+            String host = binding.etPeerHost.getText().toString().trim();
+            FleetNode f = runtime.fleet();
+            if (host.isEmpty() || f == null) {
+                Toast.makeText(this, "Digite o IP do outro nó.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            fleetResult = "Sincronizando com " + host + "…";
+            bg.submit(() -> {
+                try {
+                    FleetNode.ClockSync c = f.syncWith(host, FleetNode.DEFAULT_PORT, 8);
+                    fleetResult = String.format(Locale.US, "Par %s: deriva %+d ms, atraso %d ms (melhor de %d trocas)",
+                            c.peerId(), c.offsetMs(), c.delayMs(), c.exchanges());
+                } catch (Exception e) {
+                    fleetResult = "Falha ao falar com " + host + ": " + e.getMessage() + " (mesma rede? app aberto no outro nó?)";
+                }
+            });
+        });
+        binding.btnFleetSend.setOnClickListener(v -> {
+            FleetNode f = runtime.fleet();
+            if (f == null || f.peers().isEmpty()) {
+                Toast.makeText(this, "Sincronize com um par antes.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            LocationEvidence loc = runtime.monitor().snapshot().lastLocation();
+            double lat = loc != null ? loc.latitude() : SafetyRuntime.DEFAULT_LAT;
+            double lon = loc != null ? loc.longitude() : SafetyRuntime.DEFAULT_LON;
+            long now = System.currentTimeMillis();
+            bg.submit(() -> {
+                // queda de TESTE: registra localmente e avisa os pares (o par funde se também viu uma queda)
+                f.recordLocalAlert(now, lat, lon, 35.0);
+                int ok = f.broadcastAlert(new FleetNode.Alert(f.id(), now, lat, lon, 35.0));
+                fleetResult = "[SIMULAÇÃO] Queda de teste enviada a " + ok + " par(es)";
+            });
+        });
+    }
+
+    private void renderFleetCard() {
+        FleetNode f = runtime.fleet();
+        if (f == null) {
+            binding.tvFleet.setText("—");
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Este nó: ").append(f.id()).append(f.isRunning() ? " (ouvindo)" : " (parado: inicie o monitoramento)").append('\n');
+        sb.append("Meu IP: ").append(String.join(", ", FleetNode.localAddresses())).append(" porta ").append(FleetNode.DEFAULT_PORT).append('\n');
+        for (FleetNode.ClockSync c : f.peers().values()) {
+            sb.append(String.format(Locale.US, "Par %s @ %s: deriva %+d ms, atraso %d ms\n", c.peerId(), c.host(), c.offsetMs(), c.delayMs()));
+        }
+        List<FleetNode.Fusion> fs = f.fusions();
+        sb.append("Alertas locais: ").append(f.localAlerts().size()).append(" · eventos fundidos: ").append(fs.size()).append('\n');
+        for (int i = Math.max(0, fs.size() - 3); i < fs.size(); i++) {
+            sb.append("• ").append(fs.get(i).describe()).append('\n');
+        }
+        if (!fleetResult.isEmpty()) {
+            sb.append(fleetResult);
+        }
+        binding.tvFleet.setText(sb.toString().trim());
+    }
+
+    // ------------------------------------------------------------------ validação (Cap. 10)
+
+    private void setupValidationCard() {
+        binding.btnBlindTrial.setOnClickListener(v -> runValidation(false));
+        binding.btnSpeedup.setOnClickListener(v -> runValidation(true));
+    }
+
+    private void runValidation(boolean speedup) {
+        binding.btnBlindTrial.setEnabled(false);
+        binding.btnSpeedup.setEnabled(false);
+        validationText = speedup ? "Medindo speedup (1/2/4/8 threads × 5 repetições)… isto leva ~1 min." : "Rodando ensaio cego (400 cenários × 4 motores)…";
+        bg.submit(() -> {
+            try {
+                File model = new File(getCacheDir(), "modelo_ensaio.json");   // não mexe no modelo do monitor
+                if (speedup) {
+                    if (!model.isFile()) {
+                        BlindTrial.run(model, 10);
+                    }
+                    SpeedupBenchmark.Result r = SpeedupBenchmark.measure(new int[]{1, 2, 4, 8}, 5, 120, model);
+                    validationText = "SPEEDUP (" + Build.MODEL + ")\n" + r.table();
+                } else {
+                    long t0 = System.nanoTime();
+                    List<BlindTrial.Metrics> ms = BlindTrial.run(model, 400);
+                    StringBuilder sb = new StringBuilder("ENSAIO CEGO (" + Build.MODEL + ", congelado em " + BlindTrial.FROZEN_AT + ")\n");
+                    sb.append("Motor                  Acur  Prec  Sens   F1  inválidas\n");
+                    for (BlindTrial.Metrics m : ms) {
+                        String n = m.engine().length() > 22 ? m.engine().substring(0, 22) : m.engine();
+                        sb.append(String.format(Locale.US, "%-22s %4.1f %5.1f %5.1f %5.1f  %d/%d\n", n,
+                                m.accuracy() * 100, m.precision() * 100, m.recall() * 100, m.f1() * 100, m.invalid(), m.decisions()));
+                    }
+                    sb.append(String.format(Locale.US, "(%.1f s)", (System.nanoTime() - t0) / 1e9));
+                    validationText = sb.toString();
+                }
+                runtime.monitor().note(validationText.replace('\n', ' '), System.currentTimeMillis());
+            } catch (Throwable e) {
+                validationText = "Falha no ensaio: " + e;
+            } finally {
+                uiHandler.post(() -> {
+                    binding.btnBlindTrial.setEnabled(true);
+                    binding.btnSpeedup.setEnabled(true);
+                });
+            }
+        });
     }
 
     // ------------------------------------------------------------------ contatos e ajustes
@@ -391,6 +609,10 @@ public class MainActivity extends AppCompatActivity {
         if (uiTick % 5 == 0) {            // 2 Hz
             renderPipeline(s, running);
             renderLog(monitor);
+            renderAgentCard();
+            renderThermalCard(running);
+            renderFleetCard();
+            binding.tvValidation.setText(validationText);
         }
         if (uiTick % 10 == 0) {           // 1 Hz
             renderTaskTable();
@@ -528,7 +750,8 @@ public class MainActivity extends AppCompatActivity {
         Profiler.TaskStats t1 = p.stats("T1 Aquisição"), t3 = p.stats("T3 Agente"), t5 = p.stats("T5 UI"), t4 = p.stats("T4 WLS");
         StringBuilder sb = new StringBuilder();
         sb.append("Tarefa         T    D   Cméd  Cp99  Cmáx  Jmáx\n");
-        sb.append(row("T1 Aquisição", 20, 20, t1));
+        long p1 = SensorService.currentT1PeriodMs();
+        sb.append(row("T1 Aquisição", p1, p1, t1));
         sb.append(row("T3 Agente", 100, 100, t3));
         sb.append(row("  └ T4 WLS", 0, 0, t4));
         sb.append(row("T5 UI", 100, 100, t5));
@@ -540,7 +763,7 @@ public class MainActivity extends AppCompatActivity {
         }
         // Ci = MÁXIMO observado (estimativa conservadora do pior caso, NÃO uma prova de WCET)
         RateMonotonicAnalyzer.Analysis a = RateMonotonicAnalyzer.analyze(List.of(
-                new RateMonotonicAnalyzer.TaskSpec("T1", 20, 20, t1.maxMs()),
+                new RateMonotonicAnalyzer.TaskSpec("T1", p1, p1, t1.maxMs()),
                 new RateMonotonicAnalyzer.TaskSpec("T3", 100, 100, t3.maxMs()),
                 new RateMonotonicAnalyzer.TaskSpec("T5", 100, 100, t5.maxMs())));
         StringBuilder v = new StringBuilder();
@@ -565,6 +788,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         uiHandler.removeCallbacksAndMessages(null);
+        bg.shutdownNow();
         super.onDestroy();
     }
 }

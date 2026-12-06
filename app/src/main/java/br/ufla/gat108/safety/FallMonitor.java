@@ -1,6 +1,7 @@
 package br.ufla.gat108.safety;
 
 import br.ufla.gat108.agent.AgentLoop;
+import br.ufla.gat108.agent.FallModelEngine;
 import br.ufla.gat108.agent.SignatureRuleEngine;
 import br.ufla.gat108.contracts.ReconciliationContract;
 import br.ufla.gat108.domain.Event;
@@ -37,6 +38,11 @@ public final class FallMonitor {
         AlertResult dispatchAlert(AlertRequest request);
     }
 
+    /** Ouvinte de queda confirmada pelo agente (a frota usa para avisar os outros nós). */
+    public interface FallListener {
+        void onFall(long impactAtMs, double peakMs2, LocationEvidence where, boolean simulated);
+    }
+
     private static final Callbacks NO_OP = new Callbacks() {
         public void onLog(String line) { }
         public void onCheckInStarted(long timeoutMs, String reason, boolean simulated) { }
@@ -52,7 +58,10 @@ public final class FallMonitor {
 
     private final Track track;
     private final SignatureRuleEngine engine;
+    private final FallModelEngine modelEngine;
     private final AgentLoop agent;
+    private volatile FallListener fallListener;
+    private String lastEngineLogged = "";
     private final ReconciliationContract reconciler;
     private final Profiler profiler;
     private final LeaderClusterer clusterer = new LeaderClusterer();
@@ -79,14 +88,28 @@ public final class FallMonitor {
     private String learning = "Rotina: aguardando parada ≥ 10 s com GPS";
 
     public FallMonitor(Track track, ReconciliationContract reconciler, Profiler profiler) {
+        this(track, reconciler, profiler, null);
+    }
+
+    /**
+     * @param modelEngine motor com modelo (primário). null = só o determinístico (como na AV1).
+     */
+    public FallMonitor(Track track, ReconciliationContract reconciler, Profiler profiler, FallModelEngine modelEngine) {
         this.track = track;
         this.reconciler = reconciler;
         this.profiler = profiler;
         this.engine = new SignatureRuleEngine(reconciler);
-        // janela de corroboração = o buffer inteiro; a decisão sai ~2 s depois do impacto
-        this.agent = new AgentLoop(null, engine, Math.max(1, track.capacity()), 18.0);
+        this.modelEngine = modelEngine;
+        // janela de corroboração = o buffer inteiro; a decisão sai ~2 s depois do impacto.
+        // Limiar 15 m/s² = menor pico que o modelo considera (queda lenta/desmaio).
+        this.agent = new AgentLoop(modelEngine, engine, Math.max(1, track.capacity()), modelEngine != null ? 15.0 : 18.0);
+        this.agent.setBudgetMs(50);
+        this.agent.setShadowFallback(true);
         this.snapshot = MonitorSnapshot.stopped(track.capacity());
     }
+
+    public FallModelEngine modelEngine() { return modelEngine; }
+    public void setFallListener(FallListener l) { this.fallListener = l; }
 
     public void setCallbacks(Callbacks cb) { this.callbacks = cb != null ? cb : NO_OP; }
     public void setSimulated(boolean value) { this.simulated = value; }
@@ -214,6 +237,13 @@ public final class FallMonitor {
 
         if (session == null) {
             Event decision = agent.decide(track);
+            String used = agent.getLastUsedEngineName();
+            if (!used.equals(lastEngineLogged)) {
+                AgentLoop.Trace tr = agent.lastTrace();
+                String why = tr.note() == null || tr.note().isEmpty() ? "" : " (" + tr.note() + ")";
+                log("Motor ativo: " + (lastEngineLogged.isEmpty() ? "—" : lastEngineLogged) + " → " + used + why, nowMs);
+                lastEngineLogged = used;
+            }
             if (decision.type() == Event.EventType.FALL
                     && decision.occurredAtMillis() > lastHandledImpactMs + COOLDOWN_MS) {
                 startSession(decision, nowMs);
@@ -225,12 +255,27 @@ public final class FallMonitor {
     }
 
     private void startSession(Event decision, long nowMs) {
-        SignatureRuleEngine.Assessment a = engine.lastAssessment();
         lastHandledImpactMs = decision.occurredAtMillis();
-        session = new CheckInSession(nowMs, timeoutMs, decision.occurredAtMillis(), a.peakMs2(), simulated, decision.explanation());
+        double peak = 0;
+        for (Fix f : track.snapshot()) {
+            if (Math.abs(f.timestampMillis() - decision.occurredAtMillis()) <= 300) {
+                peak = Math.max(peak, magnitude(f));
+            }
+        }
+        session = new CheckInSession(nowMs, timeoutMs, decision.occurredAtMillis(), peak, simulated, decision.explanation());
         log((simulated ? "[SIMULAÇÃO] " : "") + decision.explanation(), nowMs);
         log("Aguardando confirmação do usuário por " + (timeoutMs / 1000) + " s", nowMs);
+        AgentLoop.Trace tr = agent.lastTrace();
+        log("Chamada de ferramenta (" + tr.engine() + "): " + tr.rawOutput(), nowMs);
         callbacks.onCheckInStarted(timeoutMs, decision.explanation(), simulated);
+        FallListener fl = fallListener;
+        if (fl != null) {
+            try {
+                fl.onFall(decision.occurredAtMillis(), session.peakMs2(), lastLocation, simulated);
+            } catch (RuntimeException e) {
+                log("Aviso à frota falhou (ignorado): " + e.getMessage(), nowMs);
+            }
+        }
     }
 
     private void finishSession(CheckInSession.Phase outcome, long nowMs) {

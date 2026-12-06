@@ -1,0 +1,2676 @@
+t_s,mag,motor,ferramenta,valida
+0.00,10.786,,,true
+0.02,11.716,,,true
+0.04,12.496,,,true
+0.06,13.172,,,true
+0.08,13.021,Modelo (logístico),seguir,true
+0.10,13.220,,,true
+0.12,12.549,,,true
+0.14,12.086,,,true
+0.16,11.346,,,true
+0.18,11.368,Modelo (logístico),seguir,true
+0.20,11.062,,,true
+0.22,11.220,,,true
+0.24,11.059,,,true
+0.26,10.851,,,true
+0.28,10.670,Modelo (logístico),seguir,true
+0.30,10.545,,,true
+0.32,9.664,,,true
+0.34,8.762,,,true
+0.36,8.087,,,true
+0.38,7.173,Modelo (logístico),seguir,true
+0.40,6.314,,,true
+0.42,5.421,,,true
+0.44,5.424,,,true
+0.46,5.833,,,true
+0.48,6.399,Modelo (logístico),seguir,true
+0.50,7.257,,,true
+0.52,8.161,,,true
+0.54,9.875,,,true
+0.56,10.999,,,true
+0.58,12.184,Modelo (logístico),seguir,true
+0.60,12.765,,,true
+0.62,13.142,,,true
+0.64,13.412,,,true
+0.66,12.937,,,true
+0.68,12.624,Modelo (logístico),seguir,true
+0.70,12.001,,,true
+0.72,11.606,,,true
+0.74,11.375,,,true
+0.76,10.734,,,true
+0.78,10.734,Modelo (logístico),seguir,true
+0.80,10.984,,,true
+0.82,10.923,,,true
+0.84,10.602,,,true
+0.86,10.154,,,true
+0.88,9.718,Modelo (logístico),seguir,true
+0.90,8.700,,,true
+0.92,7.647,,,true
+0.94,7.251,,,true
+0.96,6.021,,,true
+0.98,5.486,Modelo (logístico),seguir,true
+1.00,5.526,,,true
+1.02,5.621,,,true
+1.04,6.495,,,true
+1.06,7.570,,,true
+1.08,8.742,Modelo (logístico),seguir,true
+1.10,10.168,,,true
+1.12,11.065,,,true
+1.14,12.236,,,true
+1.16,12.883,,,true
+1.18,13.098,Modelo (logístico),seguir,true
+1.20,12.857,,,true
+1.22,13.084,,,true
+1.24,12.432,,,true
+1.26,11.930,,,true
+1.28,11.545,Modelo (logístico),seguir,true
+1.30,11.298,,,true
+1.32,11.137,,,true
+1.34,10.931,,,true
+1.36,10.911,,,true
+1.38,10.681,Modelo (logístico),seguir,true
+1.40,10.793,,,true
+1.42,10.251,,,true
+1.44,9.142,,,true
+1.46,8.456,,,true
+1.48,7.657,Modelo (logístico),seguir,true
+1.50,6.819,,,true
+1.52,5.849,,,true
+1.54,5.425,,,true
+1.56,5.453,,,true
+1.58,5.879,Modelo (logístico),seguir,true
+1.60,6.627,,,true
+1.62,7.686,,,true
+1.64,8.944,,,true
+1.66,10.152,,,true
+1.68,11.317,Modelo (logístico),seguir,true
+1.70,12.425,,,true
+1.72,12.733,,,true
+1.74,13.139,,,true
+1.76,13.107,,,true
+1.78,12.678,Modelo (logístico),seguir,true
+1.80,12.427,,,true
+1.82,11.877,,,true
+1.84,11.304,,,true
+1.86,11.164,,,true
+1.88,10.925,Modelo (logístico),seguir,true
+1.90,10.895,,,true
+1.92,10.759,,,true
+1.94,10.515,,,true
+1.96,10.461,,,true
+1.98,9.581,Modelo (logístico),seguir,true
+2.00,9.276,,,true
+2.02,8.156,,,true
+2.04,7.150,,,true
+2.06,6.538,,,true
+2.08,5.936,Modelo (logístico),seguir,true
+2.10,5.698,,,true
+2.12,5.681,,,true
+2.14,6.114,,,true
+2.16,6.790,,,true
+2.18,8.358,Modelo (logístico),seguir,true
+2.20,9.456,,,true
+2.22,10.610,,,true
+2.24,11.536,,,true
+2.26,12.658,,,true
+2.28,12.862,Modelo (logístico),seguir,true
+2.30,13.146,,,true
+2.32,13.101,,,true
+2.34,12.821,,,true
+2.36,12.263,,,true
+2.38,11.618,Modelo (logístico),seguir,true
+2.40,11.487,,,true
+2.42,11.285,,,true
+2.44,10.720,,,true
+2.46,11.125,,,true
+2.48,10.932,Modelo (logístico),seguir,true
+2.50,10.750,,,true
+2.52,9.934,,,true
+2.54,9.697,,,true
+2.56,8.877,,,true
+2.58,8.159,Modelo (logístico),seguir,true
+2.60,7.213,,,true
+2.62,6.102,,,true
+2.64,5.520,,,true
+2.66,5.659,,,true
+2.68,5.374,Modelo (logístico),seguir,true
+2.70,6.177,,,true
+2.72,7.086,,,true
+2.74,8.111,,,true
+2.76,9.504,,,true
+2.78,10.619,Modelo (logístico),seguir,true
+2.80,12.009,,,true
+2.82,12.678,,,true
+2.84,12.985,,,true
+2.86,13.147,,,true
+2.88,13.099,Modelo (logístico),seguir,true
+2.90,12.652,,,true
+2.92,11.825,,,true
+2.94,11.588,,,true
+2.96,11.473,,,true
+2.98,11.190,Modelo (logístico),seguir,true
+3.00,10.949,,,true
+3.02,10.900,,,true
+3.04,11.064,,,true
+3.06,10.660,,,true
+3.08,10.309,Modelo (logístico),seguir,true
+3.10,9.610,,,true
+3.12,8.841,,,true
+3.14,7.780,,,true
+3.16,7.003,,,true
+3.18,6.045,Modelo (logístico),seguir,true
+3.20,5.560,,,true
+3.22,5.766,,,true
+3.24,5.773,,,true
+3.26,6.323,,,true
+3.28,7.528,Modelo (logístico),seguir,true
+3.30,8.559,,,true
+3.32,9.621,,,true
+3.34,10.897,,,true
+3.36,12.112,,,true
+3.38,12.775,Modelo (logístico),seguir,true
+3.40,13.058,,,true
+3.42,12.992,,,true
+3.44,12.793,,,true
+3.46,12.255,,,true
+3.48,11.799,Modelo (logístico),seguir,true
+3.50,11.601,,,true
+3.52,11.238,,,true
+3.54,11.261,,,true
+3.56,11.056,,,true
+3.58,10.733,Modelo (logístico),seguir,true
+3.60,10.633,,,true
+3.62,10.511,,,true
+3.64,10.250,,,true
+3.66,9.464,,,true
+3.68,8.543,Modelo (logístico),seguir,true
+3.70,7.722,,,true
+3.72,6.627,,,true
+3.74,6.191,,,true
+3.76,5.675,,,true
+3.78,5.428,Modelo (logístico),seguir,true
+3.80,5.894,,,true
+3.82,6.567,,,true
+3.84,7.366,,,true
+3.86,8.916,,,true
+3.88,9.989,Modelo (logístico),seguir,true
+3.90,10.969,,,true
+3.92,12.195,,,true
+3.94,12.731,,,true
+3.96,12.906,,,true
+3.98,13.278,Modelo (logístico),seguir,true
+4.00,12.666,,,true
+4.02,12.378,,,true
+4.04,12.019,,,true
+4.06,11.540,,,true
+4.08,11.082,Modelo (logístico),seguir,true
+4.10,11.226,,,true
+4.12,10.991,,,true
+4.14,10.563,,,true
+4.16,10.761,,,true
+4.18,10.314,Modelo (logístico),seguir,true
+4.20,9.736,,,true
+4.22,9.201,,,true
+4.24,8.369,,,true
+4.26,7.382,,,true
+4.28,6.904,Modelo (logístico),seguir,true
+4.30,5.926,,,true
+4.32,5.695,,,true
+4.34,5.460,,,true
+4.36,6.132,,,true
+4.38,7.005,Modelo (logístico),seguir,true
+4.40,7.855,,,true
+4.42,8.992,,,true
+4.44,10.357,,,true
+4.46,11.651,,,true
+4.48,12.241,Modelo (logístico),seguir,true
+4.50,12.872,,,true
+4.52,13.053,,,true
+4.54,12.884,,,true
+4.56,12.358,,,true
+4.58,12.349,Modelo (logístico),seguir,true
+4.60,11.696,,,true
+4.62,11.499,,,true
+4.64,11.294,,,true
+4.66,11.099,,,true
+4.68,10.865,Modelo (logístico),seguir,true
+4.70,10.704,,,true
+4.72,10.627,,,true
+4.74,10.606,,,true
+4.76,9.531,,,true
+4.78,8.998,Modelo (logístico),seguir,true
+4.80,8.113,,,true
+4.82,7.078,,,true
+4.84,6.539,,,true
+4.86,5.817,,,true
+4.88,5.648,Modelo (logístico),seguir,true
+4.90,5.651,,,true
+4.92,6.497,,,true
+4.94,7.178,,,true
+4.96,8.108,,,true
+4.98,9.364,Modelo (logístico),seguir,true
+5.00,10.408,,,true
+5.02,11.601,,,true
+5.04,12.427,,,true
+5.06,12.900,,,true
+5.08,13.231,Modelo (logístico),seguir,true
+5.10,13.022,,,true
+5.12,12.566,,,true
+5.14,12.282,,,true
+5.16,11.697,,,true
+5.18,11.587,Modelo (logístico),seguir,true
+5.20,11.056,,,true
+5.22,10.905,,,true
+5.24,10.932,,,true
+5.26,10.537,,,true
+5.28,10.675,Modelo (logístico),seguir,true
+5.30,10.319,,,true
+5.32,9.694,,,true
+5.34,9.090,,,true
+5.36,7.993,,,true
+5.38,6.986,Modelo (logístico),seguir,true
+5.40,6.190,,,true
+5.42,5.709,,,true
+5.44,5.476,,,true
+5.46,5.885,,,true
+5.48,6.283,Modelo (logístico),seguir,true
+5.50,7.311,,,true
+5.52,8.185,,,true
+5.54,9.717,,,true
+5.56,10.745,,,true
+5.58,11.944,Modelo (logístico),seguir,true
+5.60,12.638,,,true
+5.62,13.091,,,true
+5.64,13.158,,,true
+5.66,12.836,,,true
+5.68,12.591,Modelo (logístico),seguir,true
+5.70,12.130,,,true
+5.72,11.618,,,true
+5.74,11.219,,,true
+5.76,11.430,,,true
+5.78,10.933,Modelo (logístico),seguir,true
+5.80,10.943,,,true
+5.82,11.015,,,true
+5.84,10.546,,,true
+5.86,10.352,,,true
+5.88,9.520,Modelo (logístico),seguir,true
+5.90,8.653,,,true
+5.92,7.790,,,true
+5.94,6.875,,,true
+5.96,6.411,,,true
+5.98,5.670,Modelo (logístico),seguir,true
+6.00,5.485,,,true
+6.02,5.557,,,true
+6.04,6.610,,,true
+6.06,7.629,,,true
+6.08,8.915,Modelo (logístico),seguir,true
+6.10,9.813,,,true
+6.12,11.317,,,true
+6.14,12.150,,,true
+6.16,12.769,,,true
+6.18,12.968,Modelo (logístico),seguir,true
+6.20,12.981,,,true
+6.22,13.091,,,true
+6.24,12.254,,,true
+6.26,11.902,,,true
+6.28,11.381,Modelo (logístico),seguir,true
+6.30,11.303,,,true
+6.32,11.146,,,true
+6.34,11.241,,,true
+6.36,10.919,,,true
+6.38,10.993,Modelo (logístico),seguir,true
+6.40,10.772,,,true
+6.42,9.945,,,true
+6.44,9.344,,,true
+6.46,8.497,,,true
+6.48,7.412,Modelo (logístico),seguir,true
+6.50,6.789,,,true
+6.52,6.041,,,true
+6.54,5.823,,,true
+6.56,5.517,,,true
+6.58,5.833,Modelo (logístico),seguir,true
+6.60,6.615,,,true
+6.62,7.931,,,true
+6.64,9.152,,,true
+6.66,10.237,,,true
+6.68,11.270,Modelo (logístico),seguir,true
+6.70,12.042,,,true
+6.72,12.970,,,true
+6.74,13.001,,,true
+6.76,13.048,,,true
+6.78,13.029,Modelo (logístico),seguir,true
+6.80,11.908,,,true
+6.82,11.704,,,true
+6.84,11.519,,,true
+6.86,10.953,,,true
+6.88,11.163,Modelo (logístico),seguir,true
+6.90,11.051,,,true
+6.92,10.843,,,true
+6.94,10.756,,,true
+6.96,10.126,,,true
+6.98,9.980,Modelo (logístico),seguir,true
+7.00,9.176,,,true
+7.02,8.113,,,true
+7.04,7.366,,,true
+7.06,6.463,,,true
+7.08,5.658,Modelo (logístico),seguir,true
+7.10,5.511,,,true
+7.12,5.629,,,true
+7.14,6.222,,,true
+7.16,6.683,,,true
+7.18,8.232,Modelo (logístico),seguir,true
+7.20,9.367,,,true
+7.22,10.686,,,true
+7.24,11.865,,,true
+7.26,12.639,,,true
+7.28,12.843,Modelo (logístico),seguir,true
+7.30,13.255,,,true
+7.32,12.636,,,true
+7.34,12.409,,,true
+7.36,12.034,,,true
+7.38,11.878,Modelo (logístico),seguir,true
+7.40,11.473,,,true
+7.42,11.131,,,true
+7.44,10.697,,,true
+7.46,10.801,,,true
+7.48,10.894,Modelo (logístico),seguir,true
+7.50,10.578,,,true
+7.52,10.407,,,true
+7.54,9.828,,,true
+7.56,8.783,,,true
+7.58,8.010,Modelo (logístico),seguir,true
+7.60,6.999,,,true
+7.62,6.318,,,true
+7.64,5.678,,,true
+7.66,5.480,,,true
+7.68,5.590,Modelo (logístico),seguir,true
+7.70,6.273,,,true
+7.72,6.989,,,true
+7.74,8.200,,,true
+7.76,9.603,,,true
+7.78,10.491,Modelo (logístico),seguir,true
+7.80,11.753,,,true
+7.82,12.473,,,true
+7.84,13.038,,,true
+7.86,13.137,,,true
+7.88,13.117,Modelo (logístico),seguir,true
+7.90,12.558,,,true
+7.92,11.962,,,true
+7.94,11.512,,,true
+7.96,11.267,,,true
+7.98,11.122,Modelo (logístico),seguir,true
+8.00,10.896,,,true
+8.02,10.785,,,true
+8.04,10.419,,,true
+8.06,10.529,,,true
+8.08,10.017,Modelo (logístico),seguir,true
+8.10,9.507,,,true
+8.12,8.598,,,true
+8.14,7.837,,,true
+8.16,7.089,,,true
+8.18,6.200,Modelo (logístico),seguir,true
+8.20,5.809,,,true
+8.22,6.013,,,true
+8.24,5.869,,,true
+8.26,6.320,,,true
+8.28,7.545,Modelo (logístico),seguir,true
+8.30,8.562,,,true
+8.32,10.061,,,true
+8.34,11.011,,,true
+8.36,11.768,,,true
+8.38,12.523,Modelo (logístico),seguir,true
+8.40,12.957,,,true
+8.42,13.222,,,true
+8.44,12.683,,,true
+8.46,12.655,,,true
+8.48,12.144,Modelo (logístico),seguir,true
+8.50,11.621,,,true
+8.52,11.235,,,true
+8.54,10.995,,,true
+8.56,10.773,,,true
+8.58,11.082,Modelo (logístico),seguir,true
+8.60,10.448,,,true
+8.62,10.451,,,true
+8.64,9.888,,,true
+8.66,9.631,,,true
+8.68,8.639,Modelo (logístico),seguir,true
+8.70,7.658,,,true
+8.72,6.500,,,true
+8.74,5.998,,,true
+8.76,5.706,,,true
+8.78,5.317,Modelo (logístico),seguir,true
+8.80,5.782,,,true
+8.82,6.533,,,true
+8.84,7.708,,,true
+8.86,8.829,,,true
+8.88,9.892,Modelo (logístico),seguir,true
+8.90,10.948,,,true
+8.92,12.282,,,true
+8.94,12.724,,,true
+8.96,13.089,,,true
+8.98,13.007,Modelo (logístico),seguir,true
+9.00,12.730,,,true
+9.02,12.273,,,true
+9.04,12.014,,,true
+9.06,11.610,,,true
+9.08,11.096,Modelo (logístico),seguir,true
+9.10,10.887,,,true
+9.12,11.238,,,true
+9.14,10.974,,,true
+9.16,10.564,,,true
+9.18,10.533,Modelo (logístico),seguir,true
+9.20,9.978,,,true
+9.22,9.283,,,true
+9.24,8.461,,,true
+9.26,7.843,,,true
+9.28,6.489,Modelo (logístico),seguir,true
+9.30,5.920,,,true
+9.32,5.507,,,true
+9.34,5.678,,,true
+9.36,6.192,,,true
+9.38,6.781,Modelo (logístico),seguir,true
+9.40,7.886,,,true
+9.42,9.357,,,true
+9.44,10.547,,,true
+9.46,11.493,,,true
+9.48,12.329,Modelo (logístico),seguir,true
+9.50,12.817,,,true
+9.52,13.311,,,true
+9.54,13.056,,,true
+9.56,12.654,,,true
+9.58,12.395,Modelo (logístico),seguir,true
+9.60,11.610,,,true
+9.62,11.264,,,true
+9.64,11.110,,,true
+9.66,10.823,,,true
+9.68,10.684,Modelo (logístico),seguir,true
+9.70,10.986,,,true
+9.72,10.725,,,true
+9.74,10.397,,,true
+9.76,9.890,,,true
+9.78,9.307,Modelo (logístico),seguir,true
+9.80,8.413,,,true
+9.82,7.270,,,true
+9.84,6.334,,,true
+9.86,5.943,,,true
+9.88,5.431,Modelo (logístico),seguir,true
+9.90,5.704,,,true
+9.92,5.867,,,true
+9.94,6.958,,,true
+9.96,8.236,,,true
+9.98,9.490,Modelo (logístico),seguir,true
+10.00,10.617,,,true
+10.02,11.613,,,true
+10.04,12.271,,,true
+10.06,13.150,,,true
+10.08,13.137,Modelo (logístico),seguir,true
+10.10,12.702,,,true
+10.12,12.548,,,true
+10.14,12.162,,,true
+10.16,11.663,,,true
+10.18,11.482,Modelo (logístico),seguir,true
+10.20,10.929,,,true
+10.22,11.273,,,true
+10.24,10.641,,,true
+10.26,10.612,,,true
+10.28,10.590,Modelo (logístico),seguir,true
+10.30,10.273,,,true
+10.32,9.587,,,true
+10.34,8.622,,,true
+10.36,8.087,,,true
+10.38,7.172,Modelo (logístico),seguir,true
+10.40,6.182,,,true
+10.42,5.626,,,true
+10.44,5.640,,,true
+10.46,5.726,,,true
+10.48,6.195,Modelo (logístico),seguir,true
+10.50,7.222,,,true
+10.52,8.481,,,true
+10.54,9.685,,,true
+10.56,11.148,,,true
+10.58,11.893,Modelo (logístico),seguir,true
+10.60,12.625,,,true
+10.62,12.865,,,true
+10.64,13.380,,,true
+10.66,12.606,,,true
+10.68,12.674,Modelo (logístico),seguir,true
+10.70,11.972,,,true
+10.72,11.582,,,true
+10.74,11.492,,,true
+10.76,11.088,,,true
+10.78,10.754,Modelo (logístico),seguir,true
+10.80,10.811,,,true
+10.82,10.989,,,true
+10.84,10.444,,,true
+10.86,10.077,,,true
+10.88,9.377,Modelo (logístico),seguir,true
+10.90,8.694,,,true
+10.92,7.840,,,true
+10.94,6.884,,,true
+10.96,6.335,,,true
+10.98,5.664,Modelo (logístico),seguir,true
+11.00,5.471,,,true
+11.02,5.862,,,true
+11.04,6.453,,,true
+11.06,7.548,,,true
+11.08,8.608,Modelo (logístico),seguir,true
+11.10,9.774,,,true
+11.12,11.408,,,true
+11.14,12.015,,,true
+11.16,12.503,,,true
+11.18,13.193,Modelo (logístico),seguir,true
+11.20,12.808,,,true
+11.22,12.933,,,true
+11.24,12.380,,,true
+11.26,11.903,,,true
+11.28,11.242,Modelo (logístico),seguir,true
+11.30,11.379,,,true
+11.32,11.152,,,true
+11.34,10.905,,,true
+11.36,11.059,,,true
+11.38,10.672,Modelo (logístico),seguir,true
+11.40,10.637,,,true
+11.42,9.881,,,true
+11.44,9.445,,,true
+11.46,8.478,,,true
+11.48,7.596,Modelo (logístico),seguir,true
+11.50,6.786,,,true
+11.52,6.144,,,true
+11.54,5.628,,,true
+11.56,5.684,,,true
+11.58,5.795,Modelo (logístico),seguir,true
+11.60,6.558,,,true
+11.62,7.583,,,true
+11.64,9.212,,,true
+11.66,10.270,,,true
+11.68,11.581,Modelo (logístico),seguir,true
+11.70,12.243,,,true
+11.72,12.632,,,true
+11.74,13.128,,,true
+11.76,12.925,,,true
+11.78,12.832,Modelo (logístico),seguir,true
+11.80,12.162,,,true
+11.82,11.630,,,true
+11.84,11.509,,,true
+11.86,11.101,,,true
+11.88,11.069,Modelo (logístico),seguir,true
+11.90,10.824,,,true
+11.92,10.766,,,true
+11.94,10.474,,,true
+11.96,10.381,,,true
+11.98,9.803,Modelo (logístico),seguir,true
+12.00,10.718,,,true
+12.02,11.752,,,true
+12.04,12.720,,,true
+12.06,12.976,,,true
+12.08,13.172,Modelo (logístico),seguir,true
+12.10,12.875,,,true
+12.12,12.517,,,true
+12.14,12.206,,,true
+12.16,11.611,,,true
+12.18,11.347,Modelo (logístico),seguir,true
+12.20,11.305,,,true
+12.22,10.789,,,true
+12.24,10.965,,,true
+12.26,10.576,,,true
+12.28,10.508,Modelo (logístico),seguir,true
+12.30,10.319,,,true
+12.32,9.508,,,true
+12.34,8.586,,,true
+12.36,8.027,,,true
+12.38,7.117,Modelo (logístico),seguir,true
+12.40,6.169,,,true
+12.42,5.918,,,true
+12.44,5.608,,,true
+12.46,5.682,,,true
+12.48,5.979,Modelo (logístico),seguir,true
+12.50,7.578,,,true
+12.52,8.470,,,true
+12.54,9.835,,,true
+12.56,10.997,,,true
+12.58,11.708,Modelo (logístico),seguir,true
+12.60,12.425,,,true
+12.62,13.080,,,true
+12.64,13.213,,,true
+12.66,12.636,,,true
+12.68,12.540,Modelo (logístico),seguir,true
+12.70,12.059,,,true
+12.72,11.551,,,true
+12.74,11.404,,,true
+12.76,11.151,,,true
+12.78,11.035,Modelo (logístico),seguir,true
+12.80,11.292,,,true
+12.82,10.942,,,true
+12.84,10.542,,,true
+12.86,10.060,,,true
+12.88,9.372,Modelo (logístico),seguir,true
+12.90,8.148,,,true
+12.92,7.783,,,true
+12.94,6.788,,,true
+12.96,6.585,,,true
+12.98,5.351,Modelo (logístico),seguir,true
+13.00,5.540,,,true
+13.02,5.900,,,true
+13.04,6.395,,,true
+13.06,7.473,,,true
+13.08,8.588,Modelo (logístico),seguir,true
+13.10,10.492,,,true
+13.12,10.946,,,true
+13.14,12.030,,,true
+13.16,12.569,,,true
+13.18,13.113,Modelo (logístico),seguir,true
+13.20,12.994,,,true
+13.22,12.733,,,true
+13.24,12.590,,,true
+13.26,11.847,,,true
+13.28,11.210,Modelo (logístico),seguir,true
+13.30,11.287,,,true
+13.32,11.004,,,true
+13.34,10.953,,,true
+13.36,11.004,,,true
+13.38,10.788,Modelo (logístico),seguir,true
+13.40,10.369,,,true
+13.42,9.922,,,true
+13.44,8.909,,,true
+13.46,8.408,,,true
+13.48,7.537,Modelo (logístico),seguir,true
+13.50,6.644,,,true
+13.52,5.962,,,true
+13.54,5.358,,,true
+13.56,5.355,,,true
+13.58,6.305,Modelo (logístico),seguir,true
+13.60,6.627,,,true
+13.62,7.891,,,true
+13.64,8.952,,,true
+13.66,10.022,,,true
+13.68,11.129,Modelo (logístico),seguir,true
+13.70,12.137,,,true
+13.72,12.903,,,true
+13.74,13.012,,,true
+13.76,12.794,,,true
+13.78,12.533,Modelo (logístico),seguir,true
+13.80,12.094,,,true
+13.82,12.149,,,true
+13.84,11.534,,,true
+13.86,11.284,,,true
+13.88,11.083,Modelo (logístico),seguir,true
+13.90,11.074,,,true
+13.92,10.990,,,true
+13.94,10.734,,,true
+13.96,10.646,,,true
+13.98,10.090,Modelo (logístico),seguir,true
+14.00,8.979,,,true
+14.02,8.305,,,true
+14.04,7.358,,,true
+14.06,6.589,,,true
+14.08,6.022,Modelo (logístico),seguir,true
+14.10,5.351,,,true
+14.12,5.449,,,true
+14.14,6.056,,,true
+14.16,6.863,,,true
+14.18,8.307,Modelo (logístico),seguir,true
+14.20,9.302,,,true
+14.22,10.996,,,true
+14.24,11.698,,,true
+14.26,12.392,,,true
+14.28,12.876,Modelo (logístico),seguir,true
+14.30,12.978,,,true
+14.32,12.848,,,true
+14.34,12.420,,,true
+14.36,12.301,,,true
+14.38,11.719,Modelo (logístico),seguir,true
+14.40,11.364,,,true
+14.42,11.238,,,true
+14.44,11.051,,,true
+14.46,10.860,,,true
+14.48,10.628,Modelo (logístico),seguir,true
+14.50,10.285,,,true
+14.52,10.515,,,true
+14.54,9.661,,,true
+14.56,8.993,,,true
+14.58,8.096,Modelo (logístico),seguir,true
+14.60,7.009,,,true
+14.62,6.155,,,true
+14.64,6.217,,,true
+14.66,5.507,,,true
+14.68,5.820,Modelo (logístico),seguir,true
+14.70,6.118,,,true
+14.72,7.275,,,true
+14.74,8.419,,,true
+14.76,9.671,,,true
+14.78,10.678,Modelo (logístico),seguir,true
+14.80,11.743,,,true
+14.82,12.548,,,true
+14.84,13.134,,,true
+14.86,13.116,,,true
+14.88,12.846,Modelo (logístico),seguir,true
+14.90,12.833,,,true
+14.92,11.713,,,true
+14.94,11.762,,,true
+14.96,11.585,,,true
+14.98,11.149,Modelo (logístico),seguir,true
+15.00,9.923,,,true
+15.02,12.339,,,true
+15.04,14.412,,,true
+15.06,15.425,,,true
+15.08,15.385,Modelo (logístico),seguir,true
+15.10,11.924,,,true
+15.12,9.715,,,true
+15.14,8.230,,,true
+15.16,5.763,,,true
+15.18,4.788,Modelo (logístico),seguir,true
+15.20,4.492,,,true
+15.22,5.689,,,true
+15.24,8.232,,,true
+15.26,12.295,,,true
+15.28,13.329,Modelo (logístico),seguir,true
+15.30,0.512,,,true
+15.32,0.432,,,true
+15.34,0.869,,,true
+15.36,0.318,,,true
+15.38,2.027,Modelo (logístico),seguir,true
+15.40,1.262,,,true
+15.42,0.874,,,true
+15.44,0.980,,,true
+15.46,0.529,,,true
+15.48,1.288,Modelo (logístico),seguir,true
+15.50,1.000,,,true
+15.52,0.069,,,true
+15.54,1.043,,,true
+15.56,0.570,,,true
+15.58,0.490,Modelo (logístico),seguir,true
+15.60,29.538,,,true
+15.62,41.016,,,true
+15.64,22.538,,,true
+15.66,9.719,,,true
+15.68,16.910,Modelo (logístico),seguir,true
+15.70,15.325,,,true
+15.72,8.752,,,true
+15.74,4.510,,,true
+15.76,6.372,,,true
+15.78,11.054,Modelo (logístico),seguir,true
+15.80,13.545,,,true
+15.82,11.587,,,true
+15.84,8.393,,,true
+15.86,7.128,,,true
+15.88,8.860,Modelo (logístico),seguir,true
+15.90,10.853,,,true
+15.92,11.505,,,true
+15.94,10.418,,,true
+15.96,8.947,,,true
+15.98,8.707,Modelo (logístico),seguir,true
+16.00,9.664,,,true
+16.02,10.720,,,true
+16.04,10.676,,,true
+16.06,9.784,,,true
+16.08,9.271,Modelo (logístico),seguir,true
+16.10,9.418,,,true
+16.12,9.955,,,true
+16.14,10.188,,,true
+16.16,10.193,,,true
+16.18,9.589,Modelo (logístico),seguir,true
+16.20,9.427,,,true
+16.22,9.786,,,true
+16.24,10.024,,,true
+16.26,9.786,,,true
+16.28,9.795,Modelo (logístico),seguir,true
+16.30,9.807,,,true
+16.32,9.933,,,true
+16.34,9.822,,,true
+16.36,9.781,,,true
+16.38,9.893,Modelo (logístico),seguir,true
+16.40,9.870,,,true
+16.42,9.882,,,true
+16.44,9.791,,,true
+16.46,9.867,,,true
+16.48,9.796,Modelo (logístico),seguir,true
+16.50,9.813,,,true
+16.52,9.834,,,true
+16.54,9.749,,,true
+16.56,9.758,,,true
+16.58,9.750,Modelo (logístico),seguir,true
+16.60,9.839,,,true
+16.62,9.839,,,true
+16.64,9.853,,,true
+16.66,9.798,,,true
+16.68,9.801,Modelo (logístico),seguir,true
+16.70,9.927,,,true
+16.72,9.759,,,true
+16.74,9.878,,,true
+16.76,9.873,,,true
+16.78,9.856,Modelo (logístico),seguir,true
+16.80,9.834,,,true
+16.82,9.865,,,true
+16.84,9.821,,,true
+16.86,9.773,,,true
+16.88,9.793,Modelo (logístico),seguir,true
+16.90,9.747,,,true
+16.92,9.720,,,true
+16.94,9.812,,,true
+16.96,9.775,,,true
+16.98,9.777,Modelo (logístico),seguir,true
+17.00,9.834,,,true
+17.02,9.704,,,true
+17.04,9.702,,,true
+17.06,9.796,,,true
+17.08,9.743,Modelo (logístico),seguir,true
+17.10,9.809,,,true
+17.12,9.829,,,true
+17.14,9.907,,,true
+17.16,9.968,,,true
+17.18,9.824,Modelo (logístico),seguir,true
+17.20,9.772,,,true
+17.22,9.835,,,true
+17.24,9.744,,,true
+17.26,9.868,,,true
+17.28,9.794,Modelo (logístico),seguir,true
+17.30,9.817,,,true
+17.32,9.986,,,true
+17.34,9.798,,,true
+17.36,9.753,,,true
+17.38,9.663,Modelo (logístico),seguir,true
+17.40,9.825,,,true
+17.42,9.825,,,true
+17.44,9.811,,,true
+17.46,9.601,,,true
+17.48,9.688,Modelo (logístico),seguir,true
+17.50,9.644,,,true
+17.52,9.821,,,true
+17.54,9.847,,,true
+17.56,9.824,,,true
+17.58,9.824,Modelo (logístico),seguir,true
+17.60,9.728,,,true
+17.62,9.836,,,true
+17.64,9.740,,,true
+17.66,9.695,,,true
+17.68,9.728,Modelo (logístico),seguir,true
+17.70,9.755,,,true
+17.72,9.871,,,true
+17.74,9.861,,,true
+17.76,9.739,,,true
+17.78,9.712,Modelo (logístico),registrar_queda,true
+17.80,9.802,,,true
+17.82,9.803,,,true
+17.84,9.877,,,true
+17.86,9.788,,,true
+17.88,9.821,Modelo (logístico),registrar_queda,true
+17.90,9.818,,,true
+17.92,9.812,,,true
+17.94,9.943,,,true
+17.96,9.877,,,true
+17.98,9.797,Modelo (logístico),registrar_queda,true
+18.00,9.715,,,true
+18.02,9.775,,,true
+18.04,9.732,,,true
+18.06,9.864,,,true
+18.08,9.926,Modelo (logístico),registrar_queda,true
+18.10,9.864,,,true
+18.12,9.841,,,true
+18.14,9.842,,,true
+18.16,9.737,,,true
+18.18,9.713,Modelo (logístico),registrar_queda,true
+18.20,9.860,,,true
+18.22,9.874,,,true
+18.24,9.784,,,true
+18.26,9.856,,,true
+18.28,9.877,Modelo (logístico),registrar_queda,true
+18.30,9.788,,,true
+18.32,9.752,,,true
+18.34,9.845,,,true
+18.36,9.824,,,true
+18.38,9.862,Modelo (logístico),registrar_queda,true
+18.40,9.870,,,true
+18.42,9.785,,,true
+18.44,9.855,,,true
+18.46,9.831,,,true
+18.48,9.776,Modelo (logístico),registrar_queda,true
+18.50,9.844,,,true
+18.52,9.938,,,true
+18.54,9.781,,,true
+18.56,9.817,,,true
+18.58,9.844,Modelo (logístico),registrar_queda,true
+18.60,9.831,,,true
+18.62,9.725,,,true
+18.64,9.908,,,true
+18.66,9.908,,,true
+18.68,9.880,Modelo (logístico),registrar_queda,true
+18.70,9.832,,,true
+18.72,9.753,,,true
+18.74,9.789,,,true
+18.76,9.922,,,true
+18.78,9.768,Modelo (logístico),registrar_queda,true
+18.80,9.892,,,true
+18.82,9.858,,,true
+18.84,9.909,,,true
+18.86,9.697,,,true
+18.88,9.869,Modelo (logístico),registrar_queda,true
+18.90,9.852,,,true
+18.92,9.786,,,true
+18.94,9.808,,,true
+18.96,9.930,,,true
+18.98,9.636,Modelo (logístico),registrar_queda,true
+19.00,9.907,,,true
+19.02,9.932,,,true
+19.04,9.916,,,true
+19.06,9.815,,,true
+19.08,9.899,Modelo (logístico),registrar_queda,true
+19.10,9.740,,,true
+19.12,9.834,,,true
+19.14,9.804,,,true
+19.16,9.839,,,true
+19.18,9.833,Modelo (logístico),registrar_queda,true
+19.20,9.816,,,true
+19.22,9.687,,,true
+19.24,9.879,,,true
+19.26,9.830,,,true
+19.28,9.767,Modelo (logístico),registrar_queda,true
+19.30,9.761,,,true
+19.32,9.827,,,true
+19.34,9.837,,,true
+19.36,9.875,,,true
+19.38,9.847,Modelo (logístico),registrar_queda,true
+19.40,9.859,,,true
+19.42,9.844,,,true
+19.44,9.777,,,true
+19.46,9.857,,,true
+19.48,9.771,Modelo (logístico),registrar_queda,true
+19.50,9.908,,,true
+19.52,9.675,,,true
+19.54,9.826,,,true
+19.56,9.925,,,true
+19.58,9.893,Modelo (logístico),registrar_queda,true
+19.60,9.802,,,true
+19.62,9.703,,,true
+19.64,9.736,,,true
+19.66,9.774,,,true
+19.68,9.794,Modelo (logístico),registrar_queda,true
+19.70,9.782,,,true
+19.72,9.861,,,true
+19.74,9.765,,,true
+19.76,9.756,,,true
+19.78,9.951,Modelo (logístico),registrar_queda,true
+19.80,9.786,,,true
+19.82,9.776,,,true
+19.84,9.864,,,true
+19.86,9.858,,,true
+19.88,9.829,Modelo (logístico),registrar_queda,true
+19.90,9.819,,,true
+19.92,9.816,,,true
+19.94,9.771,,,true
+19.96,9.751,,,true
+19.98,9.784,Modelo (logístico),registrar_queda,true
+20.00,9.814,,,true
+20.02,9.905,,,true
+20.04,9.824,,,true
+20.06,9.807,,,true
+20.08,9.865,Modelo (logístico),registrar_queda,true
+20.10,9.862,,,true
+20.12,9.864,,,true
+20.14,9.651,,,true
+20.16,9.900,,,true
+20.18,9.786,Modelo (logístico),registrar_queda,true
+20.20,9.824,,,true
+20.22,9.860,,,true
+20.24,9.916,,,true
+20.26,9.813,,,true
+20.28,9.711,Modelo (logístico),registrar_queda,true
+20.30,9.801,,,true
+20.32,9.862,,,true
+20.34,9.807,,,true
+20.36,9.883,,,true
+20.38,9.824,Modelo (logístico),registrar_queda,true
+20.40,9.792,,,true
+20.42,9.794,,,true
+20.44,9.779,,,true
+20.46,9.852,,,true
+20.48,9.701,Modelo (logístico),registrar_queda,true
+20.50,9.744,,,true
+20.52,9.816,,,true
+20.54,9.829,,,true
+20.56,9.918,,,true
+20.58,9.819,Modelo (logístico),registrar_queda,true
+20.60,9.885,,,true
+20.62,9.842,,,true
+20.64,9.861,,,true
+20.66,9.804,,,true
+20.68,9.930,Modelo (logístico),registrar_queda,true
+20.70,9.796,,,true
+20.72,9.805,,,true
+20.74,9.762,,,true
+20.76,9.663,,,true
+20.78,9.793,Modelo (logístico),registrar_queda,true
+20.80,9.886,,,true
+20.82,9.848,,,true
+20.84,9.999,,,true
+20.86,9.737,,,true
+20.88,9.771,Modelo (logístico),registrar_queda,true
+20.90,9.888,,,true
+20.92,9.963,,,true
+20.94,9.815,,,true
+20.96,9.857,,,true
+20.98,9.858,Modelo (logístico),registrar_queda,true
+21.00,9.781,,,true
+21.02,9.816,,,true
+21.04,9.788,,,true
+21.06,10.031,,,true
+21.08,9.721,Modelo (logístico),registrar_queda,true
+21.10,9.849,,,true
+21.12,9.837,,,true
+21.14,9.818,,,true
+21.16,9.795,,,true
+21.18,9.852,Modelo (logístico),registrar_queda,true
+21.20,9.773,,,true
+21.22,9.938,,,true
+21.24,9.841,,,true
+21.26,9.807,,,true
+21.28,9.832,Modelo (logístico),registrar_queda,true
+21.30,9.686,,,true
+21.32,9.962,,,true
+21.34,9.895,,,true
+21.36,9.785,,,true
+21.38,9.707,Modelo (logístico),registrar_queda,true
+21.40,9.790,,,true
+21.42,9.782,,,true
+21.44,9.643,,,true
+21.46,9.682,,,true
+21.48,9.815,Modelo (logístico),registrar_queda,true
+21.50,9.847,,,true
+21.52,9.812,,,true
+21.54,9.852,,,true
+21.56,9.710,,,true
+21.58,9.816,Modelo (logístico),registrar_queda,true
+21.60,9.680,,,true
+21.62,9.832,,,true
+21.64,9.735,,,true
+21.66,9.686,,,true
+21.68,9.827,Modelo (logístico),registrar_queda,true
+21.70,9.785,,,true
+21.72,9.724,,,true
+21.74,9.880,,,true
+21.76,9.853,,,true
+21.78,9.965,Modelo (logístico),registrar_queda,true
+21.80,9.712,,,true
+21.82,9.807,,,true
+21.84,9.896,,,true
+21.86,9.656,,,true
+21.88,9.906,Modelo (logístico),registrar_queda,true
+21.90,9.765,,,true
+21.92,9.897,,,true
+21.94,9.846,,,true
+21.96,9.934,,,true
+21.98,9.837,Modelo (logístico),registrar_queda,true
+22.00,9.779,,,true
+22.02,9.731,,,true
+22.04,9.938,,,true
+22.06,9.864,,,true
+22.08,9.939,Modelo (logístico),registrar_queda,true
+22.10,9.692,,,true
+22.12,9.830,,,true
+22.14,9.728,,,true
+22.16,9.686,,,true
+22.18,9.803,Modelo (logístico),registrar_queda,true
+22.20,9.803,,,true
+22.22,9.766,,,true
+22.24,9.817,,,true
+22.26,9.782,,,true
+22.28,9.783,Modelo (logístico),registrar_queda,true
+22.30,9.855,,,true
+22.32,9.834,,,true
+22.34,9.747,,,true
+22.36,9.901,,,true
+22.38,9.700,Modelo (logístico),registrar_queda,true
+22.40,9.821,,,true
+22.42,9.635,,,true
+22.44,9.825,,,true
+22.46,9.674,,,true
+22.48,9.835,Modelo (logístico),registrar_queda,true
+22.50,9.847,,,true
+22.52,9.854,,,true
+22.54,9.710,,,true
+22.56,9.741,,,true
+22.58,9.815,Modelo (logístico),registrar_queda,true
+22.60,9.793,,,true
+22.62,9.928,,,true
+22.64,9.792,,,true
+22.66,9.771,,,true
+22.68,9.864,Modelo (logístico),registrar_queda,true
+22.70,9.744,,,true
+22.72,9.876,,,true
+22.74,9.860,,,true
+22.76,9.969,,,true
+22.78,9.771,Modelo (logístico),registrar_queda,true
+22.80,9.849,,,true
+22.82,9.846,,,true
+22.84,9.929,,,true
+22.86,9.854,,,true
+22.88,9.782,Modelo (logístico),registrar_queda,true
+22.90,9.953,,,true
+22.92,9.678,,,true
+22.94,9.834,,,true
+22.96,9.810,,,true
+22.98,9.983,Modelo (logístico),registrar_queda,true
+23.00,9.833,,,true
+23.02,9.858,,,true
+23.04,9.893,,,true
+23.06,9.908,,,true
+23.08,9.726,Modelo (logístico),registrar_queda,true
+23.10,9.874,,,true
+23.12,9.825,,,true
+23.14,9.816,,,true
+23.16,9.855,,,true
+23.18,9.869,Modelo (logístico),registrar_queda,true
+23.20,9.842,,,true
+23.22,9.829,,,true
+23.24,9.754,,,true
+23.26,10.829,,,true
+23.28,11.812,Modelo (logístico),registrar_queda,true
+23.30,12.779,,,true
+23.32,13.020,,,true
+23.34,13.093,,,true
+23.36,13.223,,,true
+23.38,12.627,Modelo (logístico),registrar_queda,true
+23.40,12.262,,,true
+23.42,11.735,,,true
+23.44,11.247,,,true
+23.46,11.147,,,true
+23.48,11.021,Modelo (logístico),registrar_queda,true
+23.50,10.835,,,true
+23.52,10.831,,,true
+23.54,10.682,,,true
+23.56,10.142,,,true
+23.58,9.668,Modelo (logístico),registrar_queda,true
+23.60,9.120,,,true
+23.62,7.876,,,true
+23.64,7.032,,,true
+23.66,5.972,,,true
+23.68,5.776,Modelo (logístico),registrar_queda,true
+23.70,5.527,,,true
+23.72,5.667,,,true
+23.74,6.258,,,true
+23.76,7.029,,,true
+23.78,8.588,Modelo (logístico),seguir,true
+23.80,9.722,,,true
+23.82,10.744,,,true
+23.84,11.807,,,true
+23.86,12.602,,,true
+23.88,13.133,Modelo (logístico),seguir,true
+23.90,13.079,,,true
+23.92,13.109,,,true
+23.94,12.530,,,true
+23.96,12.002,,,true
+23.98,11.605,Modelo (logístico),seguir,true
+24.00,11.420,,,true
+24.02,11.005,,,true
+24.04,11.106,,,true
+24.06,10.719,,,true
+24.08,11.003,Modelo (logístico),seguir,true
+24.10,10.345,,,true
+24.12,9.990,,,true
+24.14,9.751,,,true
+24.16,8.503,,,true
+24.18,7.713,Modelo (logístico),seguir,true
+24.20,6.828,,,true
+24.22,6.314,,,true
+24.24,5.712,,,true
+24.26,5.782,,,true
+24.28,5.695,Modelo (logístico),seguir,true
+24.30,6.328,,,true
+24.32,7.715,,,true
+24.34,8.831,,,true
+24.36,9.837,,,true
+24.38,10.814,Modelo (logístico),seguir,true
+24.40,12.021,,,true
+24.42,12.760,,,true
+24.44,13.037,,,true
+24.46,13.146,,,true
+24.48,12.816,Modelo (logístico),seguir,true
+24.50,12.444,,,true
+24.52,11.888,,,true
+24.54,11.321,,,true
+24.56,10.986,,,true
+24.58,11.162,Modelo (logístico),seguir,true
+24.60,10.977,,,true
+24.62,10.794,,,true
+24.64,10.546,,,true
+24.66,10.422,,,true
+24.68,9.910,Modelo (logístico),seguir,true
+24.70,9.715,,,true
+24.72,8.678,,,true
+24.74,7.349,,,true
+24.76,6.770,,,true
+24.78,5.950,Modelo (logístico),seguir,true
+24.80,5.614,,,true
+24.82,5.769,,,true
+24.84,5.969,,,true
+24.86,7.161,,,true
+24.88,7.528,Modelo (logístico),seguir,true
+24.90,8.890,,,true
+24.92,10.355,,,true
+24.94,11.036,,,true
+24.96,11.959,,,true
+24.98,12.695,Modelo (logístico),seguir,true
+25.00,13.320,,,true
+25.02,13.149,,,true
+25.04,13.002,,,true
+25.06,12.413,,,true
+25.08,11.625,Modelo (logístico),seguir,true
+25.10,11.273,,,true
+25.12,11.117,,,true
+25.14,11.370,,,true
+25.16,11.020,,,true
+25.18,11.031,Modelo (logístico),seguir,true
+25.20,10.554,,,true
+25.22,10.459,,,true
+25.24,9.915,,,true
+25.26,9.204,,,true
+25.28,8.366,Modelo (logístico),seguir,true
+25.30,7.406,,,true
+25.32,6.640,,,true
+25.34,5.820,,,true
+25.36,5.596,,,true
+25.38,5.589,Modelo (logístico),seguir,true
+25.40,6.178,,,true
+25.42,6.927,,,true
+25.44,7.951,,,true
+25.46,9.346,,,true
+25.48,10.745,Modelo (logístico),seguir,true
+25.50,11.507,,,true
+25.52,12.311,,,true
+25.54,12.894,,,true
+25.56,13.256,,,true
+25.58,12.945,Modelo (logístico),seguir,true
+25.60,12.679,,,true
+25.62,12.203,,,true
+25.64,11.868,,,true
+25.66,11.334,,,true
+25.68,11.372,Modelo (logístico),seguir,true
+25.70,10.999,,,true
+25.72,10.617,,,true
+25.74,10.802,,,true
+25.76,10.831,,,true
+25.78,10.492,Modelo (logístico),seguir,true
+25.80,9.637,,,true
+25.82,8.906,,,true
+25.84,7.839,,,true
+25.86,7.102,,,true
+25.88,6.346,Modelo (logístico),seguir,true
+25.90,5.865,,,true
+25.92,5.338,,,true
+25.94,5.591,,,true
+25.96,5.933,,,true
+25.98,6.931,Modelo (logístico),seguir,true
+26.00,8.151,,,true
+26.02,9.619,,,true
+26.04,10.558,,,true
+26.06,11.801,,,true
+26.08,12.428,Modelo (logístico),seguir,true
+26.10,12.974,,,true
+26.12,13.213,,,true
+26.14,12.854,,,true
+26.16,12.717,,,true
+26.18,11.789,Modelo (logístico),seguir,true
+26.20,11.751,,,true
+26.22,11.288,,,true
+26.24,11.278,,,true
+26.26,9.327,,,true
+26.28,12.305,Modelo (logístico),seguir,true
+26.30,14.641,,,true
+26.32,15.819,,,true
+26.34,14.983,,,true
+26.36,13.000,,,true
+26.38,10.627,Modelo (logístico),seguir,true
+26.40,7.663,,,true
+26.42,5.556,,,true
+26.44,4.495,,,true
+26.46,4.728,,,true
+26.48,6.100,Modelo (logístico),seguir,true
+26.50,8.531,,,true
+26.52,11.589,,,true
+26.54,13.526,,,true
+26.56,22.285,,,true
+26.58,30.983,Modelo (logístico),seguir,true
+26.60,17.028,,,true
+26.62,9.822,,,true
+26.64,17.076,,,true
+26.66,15.549,,,true
+26.68,8.726,Modelo (logístico),seguir,true
+26.70,4.574,,,true
+26.72,6.622,,,true
+26.74,11.073,,,true
+26.76,13.593,,,true
+26.78,11.763,Modelo (logístico),seguir,true
+26.80,8.326,,,true
+26.82,7.181,,,true
+26.84,8.703,,,true
+26.86,10.849,,,true
+26.88,11.545,Modelo (logístico),seguir,true
+26.90,10.480,,,true
+26.92,8.777,,,true
+26.94,8.681,,,true
+26.96,9.628,,,true
+26.98,10.555,Modelo (logístico),seguir,true
+27.00,10.598,,,true
+27.02,9.597,,,true
+27.04,8.985,,,true
+27.06,9.644,,,true
+27.08,9.885,Modelo (logístico),seguir,true
+27.10,10.092,,,true
+27.12,9.944,,,true
+27.14,9.838,,,true
+27.16,9.287,,,true
+27.18,9.596,Modelo (logístico),seguir,true
+27.20,10.092,,,true
+27.22,8.420,,,true
+27.24,9.912,,,true
+27.26,11.209,,,true
+27.28,12.035,Modelo (logístico),seguir,true
+27.30,12.513,,,true
+27.32,13.003,,,true
+27.34,12.767,,,true
+27.36,12.900,,,true
+27.38,12.472,Modelo (logístico),seguir,true
+27.40,11.794,,,true
+27.42,11.426,,,true
+27.44,11.357,,,true
+27.46,11.237,,,true
+27.48,10.929,Modelo (logístico),seguir,true
+27.50,10.884,,,true
+27.52,10.757,,,true
+27.54,10.581,,,true
+27.56,9.785,,,true
+27.58,9.419,Modelo (logístico),seguir,true
+27.60,8.424,,,true
+27.62,7.166,,,true
+27.64,6.625,,,true
+27.66,5.805,,,true
+27.68,5.424,Modelo (logístico),seguir,true
+27.70,5.648,,,true
+27.72,5.848,,,true
+27.74,6.483,,,true
+27.76,7.468,,,true
+27.78,8.898,Modelo (logístico),seguir,true
+27.80,10.228,,,true
+27.82,11.344,,,true
+27.84,12.136,,,true
+27.86,13.005,,,true
+27.88,13.067,Modelo (logístico),seguir,true
+27.90,13.034,,,true
+27.92,12.636,,,true
+27.94,12.496,,,true
+27.96,12.026,,,true
+27.98,11.339,Modelo (logístico),seguir,true
+28.00,11.162,,,true
+28.02,10.855,,,true
+28.04,10.649,,,true
+28.06,10.801,,,true
+28.08,10.530,Modelo (logístico),seguir,true
+28.10,10.381,,,true
+28.12,10.002,,,true
+28.14,9.268,,,true
+28.16,8.484,,,true
+28.18,7.335,Modelo (logístico),seguir,true
+28.20,6.405,,,true
+28.22,6.143,,,true
+28.24,5.583,,,true
+28.26,5.480,,,true
+28.28,6.176,Modelo (logístico),seguir,true
+28.30,7.054,,,true
+28.32,7.754,,,true
+28.34,9.221,,,true
+28.36,10.134,,,true
+28.38,11.706,Modelo (logístico),seguir,true
+28.40,12.313,,,true
+28.42,13.070,,,true
+28.44,13.039,,,true
+28.46,12.887,,,true
+28.48,12.761,Modelo (logístico),seguir,true
+28.50,12.426,,,true
+28.52,11.747,,,true
+28.54,11.706,,,true
+28.56,11.277,,,true
+28.58,11.192,Modelo (logístico),seguir,true
+28.60,10.919,,,true
+28.62,10.908,,,true
+28.64,10.853,,,true
+28.66,10.379,,,true
+28.68,9.919,Modelo (logístico),seguir,true
+28.70,8.958,,,true
+28.72,8.126,,,true
+28.74,7.252,,,true
+28.76,6.243,,,true
+28.78,5.693,Modelo (logístico),seguir,true
+28.80,5.307,,,true
+28.82,5.670,,,true
+28.84,6.099,,,true
+28.86,7.043,,,true
+28.88,8.254,Modelo (logístico),seguir,true
+28.90,9.370,,,true
+28.92,10.605,,,true
+28.94,11.565,,,true
+28.96,12.681,,,true
+28.98,12.891,Modelo (logístico),seguir,true
+29.00,13.233,,,true
+29.02,12.847,,,true
+29.04,12.516,,,true
+29.06,12.086,,,true
+29.08,11.570,Modelo (logístico),seguir,true
+29.10,11.344,,,true
+29.12,11.074,,,true
+29.14,11.187,,,true
+29.16,10.817,,,true
+29.18,10.581,Modelo (logístico),seguir,true
+29.20,10.507,,,true
+29.22,10.401,,,true
+29.24,9.720,,,true
+29.26,8.709,,,true
+29.28,7.995,Modelo (logístico),seguir,true
+29.30,6.906,,,true
+29.32,6.135,,,true
+29.34,5.732,,,true
+29.36,5.505,,,true
+29.38,5.537,Modelo (logístico),seguir,true
+29.40,6.085,,,true
+29.42,6.995,,,true
+29.44,8.299,,,true
+29.46,10.034,,,true
+29.48,11.087,Modelo (logístico),seguir,true
+29.50,11.766,,,true
+29.52,12.217,,,true
+29.54,13.123,,,true
+29.56,12.937,,,true
+29.58,12.864,Modelo (logístico),seguir,true
+29.60,12.396,,,true
+29.62,12.121,,,true
+29.64,11.580,,,true
+29.66,11.487,,,true
+29.68,11.088,Modelo (logístico),seguir,true
+29.70,11.105,,,true
+29.72,10.830,,,true
+29.74,10.979,,,true
+29.76,10.608,,,true
+29.78,10.505,Modelo (logístico),seguir,true
+29.80,9.694,,,true
+29.82,8.663,,,true
+29.84,7.835,,,true
+29.86,6.934,,,true
+29.88,6.114,Modelo (logístico),seguir,true
+29.90,5.722,,,true
+29.92,5.434,,,true
+29.94,6.022,,,true
+29.96,6.395,,,true
+29.98,7.382,Modelo (logístico),seguir,true
+30.00,8.722,,,true
+30.02,10.267,,,true
+30.04,11.092,,,true
+30.06,12.075,,,true
+30.08,12.807,Modelo (logístico),seguir,true
+30.10,12.927,,,true
+30.12,12.947,,,true
+30.14,12.843,,,true
+30.16,12.163,,,true
+30.18,12.129,Modelo (logístico),seguir,true
+30.20,11.404,,,true
+30.22,11.436,,,true
+30.24,11.060,,,true
+30.26,10.853,,,true
+30.28,10.870,Modelo (logístico),seguir,true
+30.30,10.781,,,true
+30.32,10.631,,,true
+30.34,10.142,,,true
+30.36,9.266,,,true
+30.38,8.340,Modelo (logístico),seguir,true
+30.40,7.842,,,true
+30.42,6.563,,,true
+30.44,6.156,,,true
+30.46,5.529,,,true
+30.48,5.765,Modelo (logístico),seguir,true
+30.50,5.957,,,true
+30.52,6.533,,,true
+30.54,7.590,,,true
+30.56,9.123,,,true
+30.58,10.215,Modelo (logístico),seguir,true
+30.60,11.285,,,true
+30.62,11.978,,,true
+30.64,12.929,,,true
+30.66,13.049,,,true
+30.68,13.059,Modelo (logístico),seguir,true
+30.70,12.777,,,true
+30.72,12.634,,,true
+30.74,12.057,,,true
+30.76,11.460,,,true
+30.78,11.269,Modelo (logístico),seguir,true
+30.80,10.886,,,true
+30.82,11.118,,,true
+30.84,10.749,,,true
+30.86,10.694,,,true
+30.88,10.752,Modelo (logístico),seguir,true
+30.90,10.005,,,true
+30.92,9.165,,,true
+30.94,8.029,,,true
+30.96,7.270,,,true
+30.98,6.534,Modelo (logístico),seguir,true
+31.00,5.683,,,true
+31.02,5.521,,,true
+31.04,5.660,,,true
+31.06,5.881,,,true
+31.08,6.598,Modelo (logístico),seguir,true
+31.10,7.992,,,true
+31.12,9.239,,,true
+31.14,10.345,,,true
+31.16,11.598,,,true
+31.18,12.583,Modelo (logístico),seguir,true
+31.20,12.804,,,true
+31.22,13.170,,,true
+31.24,13.102,,,true
+31.26,12.865,,,true
+31.28,12.151,Modelo (logístico),seguir,true
+31.30,11.885,,,true
+31.32,11.414,,,true
+31.34,11.121,,,true
+31.36,11.024,,,true
+31.38,11.046,Modelo (logístico),seguir,true
+31.40,10.914,,,true
+31.42,10.602,,,true
+31.44,9.933,,,true
+31.46,9.705,,,true
+31.48,8.882,Modelo (logístico),seguir,true
+31.50,8.296,,,true
+31.52,7.106,,,true
+31.54,6.372,,,true
+31.56,5.961,,,true
+31.58,5.612,Modelo (logístico),seguir,true
+31.60,5.613,,,true
+31.62,6.361,,,true
+31.64,7.000,,,true
+31.66,8.197,,,true
+31.68,9.483,Modelo (logístico),seguir,true
+31.70,10.653,,,true
+31.72,11.903,,,true
+31.74,12.600,,,true
+31.76,12.814,,,true
+31.78,13.057,Modelo (logístico),seguir,true
+31.80,13.181,,,true
+31.82,12.584,,,true
+31.84,12.120,,,true
+31.86,11.668,,,true
+31.88,11.181,Modelo (logístico),seguir,true
+31.90,11.152,,,true
+31.92,10.855,,,true
+31.94,10.704,,,true
+31.96,11.233,,,true
+31.98,10.435,Modelo (logístico),seguir,true
+32.00,10.279,,,true
+32.02,9.569,,,true
+32.04,8.978,,,true
+32.06,7.639,,,true
+32.08,6.975,Modelo (logístico),seguir,true
+32.10,6.308,,,true
+32.12,5.854,,,true
+32.14,5.461,,,true
+32.16,5.676,,,true
+32.18,6.472,Modelo (logístico),seguir,true
+32.20,7.632,,,true
+32.22,8.507,,,true
+32.24,9.885,,,true
+32.26,10.978,,,true
+32.28,11.919,Modelo (logístico),seguir,true
+32.30,12.655,,,true
+32.32,12.996,,,true
+32.34,12.807,,,true
+32.36,12.618,,,true
+32.38,12.626,Modelo (logístico),seguir,true
+32.40,12.315,,,true
+32.42,11.791,,,true
+32.44,11.135,,,true
+32.46,11.143,,,true
+32.48,11.101,Modelo (logístico),seguir,true
+32.50,10.698,,,true
+32.52,10.805,,,true
+32.54,10.793,,,true
+32.56,9.852,,,true
+32.58,9.516,Modelo (logístico),seguir,true
+32.60,8.488,,,true
+32.62,7.456,,,true
+32.64,6.534,,,true
+32.66,5.914,,,true
+32.68,5.788,Modelo (logístico),seguir,true
+32.70,5.788,,,true
+32.72,5.892,,,true
+32.74,6.417,,,true
+32.76,7.487,,,true
+32.78,8.822,Modelo (logístico),seguir,true
+32.80,9.942,,,true
+32.82,11.075,,,true
+32.84,12.168,,,true
+32.86,12.775,,,true
+32.88,12.989,Modelo (logístico),seguir,true
+32.90,13.047,,,true
+32.92,12.873,,,true
+32.94,12.443,,,true
+32.96,12.114,,,true
+32.98,11.387,Modelo (logístico),seguir,true
+33.00,11.157,,,true
+33.02,11.035,,,true
+33.04,11.048,,,true
+33.06,10.794,,,true
+33.08,10.550,Modelo (logístico),seguir,true
+33.10,10.411,,,true
+33.12,9.928,,,true
+33.14,9.174,,,true
+33.16,8.489,,,true
+33.18,7.088,Modelo (logístico),seguir,true
+33.20,6.442,,,true
+33.22,5.637,,,true
+33.24,5.394,,,true
+33.26,5.601,,,true
+33.28,5.636,Modelo (logístico),seguir,true
+33.30,6.830,,,true
+33.32,7.877,,,true
+33.34,9.177,,,true
+33.36,10.367,,,true
+33.38,11.347,Modelo (logístico),seguir,true
+33.40,12.613,,,true
+33.42,12.922,,,true
+33.44,13.208,,,true
+33.46,12.919,,,true
+33.48,12.550,Modelo (logístico),seguir,true
+33.50,12.169,,,true
+33.52,11.997,,,true
+33.54,11.314,,,true
+33.56,11.309,,,true
+33.58,10.986,Modelo (logístico),seguir,true
+33.60,11.145,,,true
+33.62,11.101,,,true
+33.64,10.723,,,true
+33.66,10.270,,,true
+33.68,9.791,Modelo (logístico),seguir,true
+33.70,9.275,,,true
+33.72,8.138,,,true
+33.74,7.185,,,true
+33.76,6.382,,,true
+33.78,5.864,Modelo (logístico),seguir,true
+33.80,5.525,,,true
+33.82,5.671,,,true
+33.84,5.971,,,true
+33.86,7.113,,,true
+33.88,8.046,Modelo (logístico),seguir,true
+33.90,9.226,,,true
+33.92,10.842,,,true
+33.94,11.621,,,true
+33.96,12.503,,,true
+33.98,13.169,Modelo (logístico),seguir,true
+34.00,13.072,,,true
+34.02,13.017,,,true
+34.04,12.587,,,true
+34.06,12.315,,,true
+34.08,11.675,Modelo (logístico),seguir,true
+34.10,11.154,,,true
+34.12,11.161,,,true
+34.14,11.058,,,true
+34.16,10.966,,,true
+34.18,10.659,Modelo (logístico),seguir,true
+34.20,10.988,,,true
+34.22,10.731,,,true
+34.24,11.519,,,true
+34.26,12.602,,,true
+34.28,12.866,RuleEngine (assinatura),seguir,true
+34.30,12.925,,,true
+34.32,12.939,,,true
+34.34,12.598,,,true
+34.36,12.297,,,true
+34.38,11.657,RuleEngine (assinatura),seguir,true
+34.40,11.194,,,true
+34.42,11.261,,,true
+34.44,11.017,,,true
+34.46,10.816,,,true
+34.48,10.861,RuleEngine (assinatura),seguir,true
+34.50,10.444,,,true
+34.52,9.947,,,true
+34.54,9.608,,,true
+34.56,8.971,,,true
+34.58,7.851,RuleEngine (assinatura),seguir,true
+34.60,6.939,,,true
+34.62,6.386,,,true
+34.64,5.784,,,true
+34.66,5.748,,,true
+34.68,5.670,RuleEngine (assinatura),seguir,true
+34.70,6.424,,,true
+34.72,7.286,,,true
+34.74,8.363,,,true
+34.76,9.504,,,true
+34.78,10.807,RuleEngine (assinatura),seguir,true
+34.80,12.028,,,true
+34.82,12.813,,,true
+34.84,13.117,,,true
+34.86,13.138,,,true
+34.88,12.873,RuleEngine (assinatura),seguir,true
+34.90,12.471,,,true
+34.92,12.191,,,true
+34.94,11.781,,,true
+34.96,11.436,,,true
+34.98,11.146,RuleEngine (assinatura),seguir,true
+35.00,10.898,,,true
+35.02,10.908,,,true
+35.04,11.000,,,true
+35.06,10.467,,,true
+35.08,10.346,RuleEngine (assinatura),seguir,true
+35.10,9.732,,,true
+35.12,8.453,,,true
+35.14,7.696,,,true
+35.16,6.831,,,true
+35.18,6.110,RuleEngine (assinatura),seguir,true
+35.20,5.564,,,true
+35.22,5.592,,,true
+35.24,5.803,,,true
+35.26,6.638,,,true
+35.28,7.557,RuleEngine (assinatura),seguir,true
+35.30,8.851,,,true
+35.32,10.197,,,true
+35.34,11.087,,,true
+35.36,12.058,,,true
+35.38,12.866,RuleEngine (assinatura),seguir,true
+35.40,13.230,,,true
+35.42,12.878,,,true
+35.44,12.833,,,true
+35.46,12.347,,,true
+35.48,12.106,RuleEngine (assinatura),seguir,true
+35.50,11.434,,,true
+35.52,11.411,,,true
+35.54,10.989,,,true
+35.56,11.033,,,true
+35.58,11.021,RuleEngine (assinatura),seguir,true
+35.60,10.653,,,true
+35.62,10.566,,,true
+35.64,10.053,,,true
+35.66,9.210,,,true
+35.68,8.639,RuleEngine (assinatura),seguir,true
+35.70,7.682,,,true
+35.72,6.612,,,true
+35.74,5.996,,,true
+35.76,5.483,,,true
+35.78,5.662,RuleEngine (assinatura),seguir,true
+35.80,5.851,,,true
+35.82,6.518,,,true
+35.84,7.439,,,true
+35.86,9.133,,,true
+35.88,10.348,RuleEngine (assinatura),seguir,true
+35.90,11.360,,,true
+35.92,12.456,,,true
+35.94,12.846,,,true
+35.96,13.027,,,true
+35.98,13.260,RuleEngine (assinatura),seguir,true
+36.00,12.682,,,true
+36.02,12.452,,,true
+36.04,11.852,,,true
+36.06,11.509,,,true
+36.08,11.427,RuleEngine (assinatura),seguir,true
+36.10,10.800,,,true
+36.12,10.783,,,true
+36.14,11.064,,,true
+36.16,10.886,,,true
+36.18,10.460,RuleEngine (assinatura),seguir,true
+36.20,9.859,,,true
+36.22,9.579,,,true
+36.24,8.392,,,true
+36.26,7.435,,,true
+36.28,6.527,RuleEngine (assinatura),seguir,true
+36.30,5.788,,,true
+36.32,5.611,,,true
+36.34,5.665,,,true
+36.36,5.914,,,true
+36.38,6.844,RuleEngine (assinatura),seguir,true
+36.40,8.074,,,true
+36.42,9.224,,,true
+36.44,10.479,,,true
+36.46,11.597,,,true
+36.48,12.583,RuleEngine (assinatura),seguir,true
+36.50,12.975,,,true
+36.52,12.919,,,true
+36.54,12.810,,,true
+36.56,12.584,,,true
+36.58,12.056,RuleEngine (assinatura),seguir,true
+36.60,11.855,,,true
+36.62,11.419,,,true
+36.64,11.371,,,true
+36.66,11.088,,,true
+36.68,10.781,RuleEngine (assinatura),seguir,true
+36.70,10.637,,,true
+36.72,10.788,,,true
+36.74,10.396,,,true
+36.76,9.630,,,true
+36.78,9.124,RuleEngine (assinatura),seguir,true
+36.80,8.131,,,true
+36.82,7.149,,,true
+36.84,6.176,,,true
+36.86,6.016,,,true
+36.88,5.800,RuleEngine (assinatura),seguir,true
+36.90,5.607,,,true
+36.92,6.144,,,true
+36.94,7.359,,,true
+36.96,8.497,,,true
+36.98,9.639,RuleEngine (assinatura),seguir,true
+37.00,10.974,,,true
+37.02,11.846,,,true
+37.04,12.643,,,true
+37.06,12.840,,,true
+37.08,13.079,RuleEngine (assinatura),seguir,true
+37.10,12.719,,,true
+37.12,12.555,,,true
+37.14,12.166,,,true
+37.16,11.615,,,true
+37.18,11.308,RuleEngine (assinatura),seguir,true
+37.20,11.172,,,true
+37.22,10.145,,,true
+37.24,12.572,,,true
+37.26,14.329,,,true
+37.28,15.604,RuleEngine (assinatura),seguir,true
+37.30,14.023,,,true
+37.32,12.658,,,true
+37.34,10.917,,,true
+37.36,7.742,,,true
+37.38,5.004,RuleEngine (assinatura),seguir,true
+37.40,4.545,,,true
+37.42,4.506,,,true
+37.44,5.979,,,true
+37.46,7.995,,,true
+37.48,10.854,RuleEngine (assinatura),seguir,true
+37.50,13.488,,,true
+37.52,0.852,,,true
+37.54,1.309,,,true
+37.56,1.038,,,true
+37.58,0.786,RuleEngine (assinatura),seguir,true
+37.60,1.948,,,true
+37.62,1.711,,,true
+37.64,0.618,,,true
+37.66,0.412,,,true
+37.68,0.700,RuleEngine (assinatura),seguir,true
+37.70,0.773,,,true
+37.72,0.719,,,true
+37.74,0.250,,,true
+37.76,0.627,,,true
+37.78,0.571,RuleEngine (assinatura),seguir,true
+37.80,1.260,,,true
+37.82,29.457,,,true
+37.84,40.991,,,true
+37.86,22.480,,,true
+37.88,10.009,RuleEngine (assinatura),seguir,true
+37.90,16.833,,,true
+37.92,15.538,,,true
+37.94,8.735,,,true
+37.96,4.619,,,true
+37.98,6.470,RuleEngine (assinatura),seguir,true
+38.00,11.230,,,true
+38.02,13.625,,,true
+38.04,11.696,,,true
+38.06,8.506,,,true
+38.08,7.280,RuleEngine (assinatura),seguir,true
+38.10,8.567,,,true
+38.12,11.047,,,true
+38.14,11.451,,,true
+38.16,10.306,,,true
+38.18,8.826,RuleEngine (assinatura),seguir,true
+38.20,8.639,,,true
+38.22,9.785,,,true
+38.24,10.588,,,true
+38.26,10.707,,,true
+38.28,9.635,RuleEngine (assinatura),seguir,true
+38.30,9.136,,,true
+38.32,9.455,,,true
+38.34,9.973,,,true
+38.36,10.141,,,true
+38.38,10.262,RuleEngine (assinatura),seguir,true
+38.40,9.677,,,true
+38.42,9.460,,,true
+38.44,9.606,,,true
+38.46,9.879,,,true
+38.48,9.835,RuleEngine (assinatura),seguir,true
+38.50,9.739,,,true
+38.52,9.786,,,true
+38.54,9.846,,,true
+38.56,9.752,,,true
+38.58,9.782,RuleEngine (assinatura),seguir,true
+38.60,9.748,,,true
+38.62,9.842,,,true
+38.64,9.819,,,true
+38.66,9.839,,,true
+38.68,9.842,RuleEngine (assinatura),seguir,true
+38.70,9.734,,,true
+38.72,9.844,,,true
+38.74,9.795,,,true
+38.76,9.818,,,true
+38.78,9.702,RuleEngine (assinatura),seguir,true
+38.80,9.829,,,true
+38.82,9.881,,,true
+38.84,9.898,,,true
+38.86,9.715,,,true
+38.88,9.899,RuleEngine (assinatura),seguir,true
+38.90,9.689,,,true
+38.92,9.819,,,true
+38.94,9.960,,,true
+38.96,9.822,,,true
+38.98,9.748,RuleEngine (assinatura),seguir,true
+39.00,9.710,,,true
+39.02,9.864,,,true
+39.04,9.808,,,true
+39.06,9.844,,,true
+39.08,9.808,RuleEngine (assinatura),seguir,true
+39.10,9.832,,,true
+39.12,9.835,,,true
+39.14,9.855,,,true
+39.16,9.675,,,true
+39.18,9.794,RuleEngine (assinatura),seguir,true
+39.20,9.788,,,true
+39.22,9.836,,,true
+39.24,9.699,,,true
+39.26,9.805,,,true
+39.28,9.837,RuleEngine (assinatura),seguir,true
+39.30,9.763,,,true
+39.32,9.872,,,true
+39.34,9.781,,,true
+39.36,9.879,,,true
+39.38,9.670,RuleEngine (assinatura),seguir,true
+39.40,9.887,,,true
+39.42,9.881,,,true
+39.44,9.836,,,true
+39.46,9.796,,,true
+39.48,9.754,RuleEngine (assinatura),seguir,true
+39.50,9.709,,,true
+39.52,9.740,,,true
+39.54,9.831,,,true
+39.56,9.772,,,true
+39.58,9.773,RuleEngine (assinatura),seguir,true
+39.60,9.733,,,true
+39.62,9.767,,,true
+39.64,9.877,,,true
+39.66,9.716,,,true
+39.68,9.885,RuleEngine (assinatura),seguir,true
+39.70,9.759,,,true
+39.72,9.785,,,true
+39.74,9.756,,,true
+39.76,9.830,,,true
+39.78,9.737,RuleEngine (assinatura),seguir,true
+39.80,9.742,,,true
+39.82,9.830,,,true
+39.84,9.890,,,true
+39.86,9.737,,,true
+39.88,9.803,RuleEngine (assinatura),seguir,true
+39.90,9.912,,,true
+39.92,9.819,,,true
+39.94,9.682,,,true
+39.96,9.951,,,true
+39.98,9.736,RuleEngine (assinatura),registrar_queda,true
+40.00,9.814,,,true
+40.02,9.857,,,true
+40.04,9.785,,,true
+40.06,9.752,,,true
+40.08,9.800,RuleEngine (assinatura),registrar_queda,true
+40.10,9.793,,,true
+40.12,9.836,,,true
+40.14,9.819,,,true
+40.16,9.795,,,true
+40.18,9.912,RuleEngine (assinatura),registrar_queda,true
+40.20,9.747,,,true
+40.22,9.795,,,true
+40.24,9.819,,,true
+40.26,9.821,,,true
+40.28,9.839,RuleEngine (assinatura),registrar_queda,true
+40.30,9.796,,,true
+40.32,9.838,,,true
+40.34,9.752,,,true
+40.36,9.685,,,true
+40.38,9.754,RuleEngine (assinatura),registrar_queda,true
+40.40,9.780,,,true
+40.42,9.729,,,true
+40.44,9.843,,,true
+40.46,9.633,,,true
+40.48,9.876,RuleEngine (assinatura),registrar_queda,true
+40.50,9.756,,,true
+40.52,9.712,,,true
+40.54,9.700,,,true
+40.56,9.818,,,true
+40.58,9.842,RuleEngine (assinatura),registrar_queda,true
+40.60,9.693,,,true
+40.62,9.776,,,true
+40.64,9.840,,,true
+40.66,9.864,,,true
+40.68,9.741,RuleEngine (assinatura),registrar_queda,true
+40.70,9.791,,,true
+40.72,9.694,,,true
+40.74,9.982,,,true
+40.76,9.817,,,true
+40.78,9.687,RuleEngine (assinatura),registrar_queda,true
+40.80,9.756,,,true
+40.82,9.753,,,true
+40.84,9.891,,,true
+40.86,9.881,,,true
+40.88,9.840,RuleEngine (assinatura),registrar_queda,true
+40.90,9.972,,,true
+40.92,9.866,,,true
+40.94,9.828,,,true
+40.96,9.822,,,true
+40.98,9.803,RuleEngine (assinatura),registrar_queda,true
+41.00,9.733,,,true
+41.02,9.742,,,true
+41.04,9.812,,,true
+41.06,9.859,,,true
+41.08,9.887,RuleEngine (assinatura),registrar_queda,true
+41.10,9.699,,,true
+41.12,9.838,,,true
+41.14,9.930,,,true
+41.16,9.842,,,true
+41.18,9.841,RuleEngine (assinatura),registrar_queda,true
+41.20,9.809,,,true
+41.22,9.798,,,true
+41.24,9.858,,,true
+41.26,9.892,,,true
+41.28,9.876,RuleEngine (assinatura),registrar_queda,true
+41.30,9.783,,,true
+41.32,9.888,,,true
+41.34,9.951,,,true
+41.36,9.875,,,true
+41.38,9.872,RuleEngine (assinatura),registrar_queda,true
+41.40,9.790,,,true
+41.42,9.810,,,true
+41.44,9.742,,,true
+41.46,9.895,,,true
+41.48,9.825,RuleEngine (assinatura),registrar_queda,true
+41.50,9.823,,,true
+41.52,9.725,,,true
+41.54,9.706,,,true
+41.56,9.848,,,true
+41.58,9.859,RuleEngine (assinatura),registrar_queda,true
+41.60,9.885,,,true
+41.62,9.700,,,true
+41.64,9.724,,,true
+41.66,9.684,,,true
+41.68,9.712,RuleEngine (assinatura),registrar_queda,true
+41.70,9.889,,,true
+41.72,9.799,,,true
+41.74,9.967,,,true
+41.76,9.816,,,true
+41.78,9.842,RuleEngine (assinatura),registrar_queda,true
+41.80,9.770,,,true
+41.82,9.792,,,true
+41.84,9.740,,,true
+41.86,9.768,,,true
+41.88,9.825,RuleEngine (assinatura),registrar_queda,true
+41.90,9.761,,,true
+41.92,9.856,,,true
+41.94,9.767,,,true
+41.96,9.820,,,true
+41.98,9.744,RuleEngine (assinatura),registrar_queda,true
+42.00,9.798,,,true
+42.02,10.046,,,true
+42.04,9.852,,,true
+42.06,9.833,,,true
+42.08,9.719,RuleEngine (assinatura),registrar_queda,true
+42.10,9.877,,,true
+42.12,9.821,,,true
+42.14,9.856,,,true
+42.16,9.790,,,true
+42.18,9.762,RuleEngine (assinatura),registrar_queda,true
+42.20,9.821,,,true
+42.22,9.741,,,true
+42.24,9.882,,,true
+42.26,9.769,,,true
+42.28,9.837,RuleEngine (assinatura),registrar_queda,true
+42.30,9.844,,,true
+42.32,9.851,,,true
+42.34,9.852,,,true
+42.36,9.732,,,true
+42.38,9.815,RuleEngine (assinatura),registrar_queda,true
+42.40,9.706,,,true
+42.42,9.920,,,true
+42.44,9.756,,,true
+42.46,9.729,,,true
+42.48,9.858,RuleEngine (assinatura),registrar_queda,true
+42.50,9.973,,,true
+42.52,9.790,,,true
+42.54,9.724,,,true
+42.56,9.703,,,true
+42.58,9.770,RuleEngine (assinatura),registrar_queda,true
+42.60,9.899,,,true
+42.62,9.820,,,true
+42.64,9.741,,,true
+42.66,9.824,,,true
+42.68,9.881,RuleEngine (assinatura),registrar_queda,true
+42.70,9.892,,,true
+42.72,9.886,,,true
+42.74,9.911,,,true
+42.76,9.915,,,true
+42.78,9.865,RuleEngine (assinatura),registrar_queda,true
+42.80,9.754,,,true
+42.82,9.910,,,true
+42.84,9.856,,,true
+42.86,9.779,,,true
+42.88,9.756,RuleEngine (assinatura),registrar_queda,true
+42.90,9.825,,,true
+42.92,9.814,,,true
+42.94,9.862,,,true
+42.96,9.874,,,true
+42.98,9.863,RuleEngine (assinatura),registrar_queda,true
+43.00,9.758,,,true
+43.02,9.774,,,true
+43.04,9.848,,,true
+43.06,9.735,,,true
+43.08,9.832,RuleEngine (assinatura),registrar_queda,true
+43.10,9.915,,,true
+43.12,9.797,,,true
+43.14,9.847,,,true
+43.16,9.831,,,true
+43.18,9.797,RuleEngine (assinatura),registrar_queda,true
+43.20,9.885,,,true
+43.22,9.843,,,true
+43.24,9.789,,,true
+43.26,9.914,,,true
+43.28,9.679,RuleEngine (assinatura),registrar_queda,true
+43.30,9.791,,,true
+43.32,9.841,,,true
+43.34,9.856,,,true
+43.36,9.888,,,true
+43.38,9.842,RuleEngine (assinatura),registrar_queda,true
+43.40,9.800,,,true
+43.42,9.818,,,true
+43.44,9.799,,,true
+43.46,9.792,,,true
+43.48,9.795,RuleEngine (assinatura),registrar_queda,true
+43.50,9.831,,,true
+43.52,9.853,,,true
+43.54,9.953,,,true
+43.56,9.823,,,true
+43.58,9.746,RuleEngine (assinatura),registrar_queda,true
+43.60,9.830,,,true
+43.62,9.782,,,true
+43.64,9.816,,,true
+43.66,9.740,,,true
+43.68,9.724,RuleEngine (assinatura),registrar_queda,true
+43.70,9.920,,,true
+43.72,9.763,,,true
+43.74,9.863,,,true
+43.76,9.841,,,true
+43.78,9.759,RuleEngine (assinatura),registrar_queda,true
+43.80,9.817,,,true
+43.82,9.661,,,true
+43.84,9.862,,,true
+43.86,9.815,,,true
+43.88,9.810,RuleEngine (assinatura),registrar_queda,true
+43.90,9.700,,,true
+43.92,9.829,,,true
+43.94,9.859,,,true
+43.96,9.906,,,true
+43.98,9.792,RuleEngine (assinatura),registrar_queda,true
+44.00,9.867,,,true
+44.02,9.848,,,true
+44.04,9.927,,,true
+44.06,9.755,,,true
+44.08,9.800,RuleEngine (assinatura),registrar_queda,true
+44.10,9.874,,,true
+44.12,9.826,,,true
+44.14,9.888,,,true
+44.16,9.861,,,true
+44.18,9.918,RuleEngine (assinatura),registrar_queda,true
+44.20,10.042,,,true
+44.22,9.819,,,true
+44.24,9.857,,,true
+44.26,9.816,,,true
+44.28,9.855,RuleEngine (assinatura),registrar_queda,true
+44.30,9.818,,,true
+44.32,9.821,,,true
+44.34,9.843,,,true
+44.36,9.832,,,true
+44.38,9.756,RuleEngine (assinatura),registrar_queda,true
+44.40,9.739,,,true
+44.42,9.822,,,true
+44.44,9.875,,,true
+44.46,9.845,,,true
+44.48,9.672,RuleEngine (assinatura),registrar_queda,true
+44.50,9.767,,,true
+44.52,9.820,,,true
+44.54,9.912,,,true
+44.56,9.917,,,true
+44.58,9.861,RuleEngine (assinatura),registrar_queda,true
+44.60,9.807,,,true
+44.62,9.898,,,true
+44.64,9.746,,,true
+44.66,9.663,,,true
+44.68,9.744,RuleEngine (assinatura),registrar_queda,true
+44.70,9.733,,,true
+44.72,9.736,,,true
+44.74,9.867,,,true
+44.76,9.852,,,true
+44.78,9.733,RuleEngine (assinatura),registrar_queda,true
+44.80,9.847,,,true
+44.82,9.709,,,true
+44.84,9.728,,,true
+44.86,9.849,,,true
+44.88,9.830,RuleEngine (assinatura),registrar_queda,true
+44.90,9.841,,,true
+44.92,9.817,,,true
+44.94,9.909,,,true
+44.96,9.792,,,true
+44.98,9.647,RuleEngine (assinatura),registrar_queda,true
+45.00,9.948,,,true
+45.02,9.797,,,true
+45.04,9.782,,,true
+45.06,9.753,,,true
+45.08,9.773,RuleEngine (assinatura),registrar_queda,true
+45.10,9.901,,,true
+45.12,9.706,,,true
+45.14,9.829,,,true
+45.16,9.761,,,true
+45.18,9.831,RuleEngine (assinatura),registrar_queda,true
+45.20,9.766,,,true
+45.22,9.751,,,true
+45.24,9.791,,,true
+45.26,9.815,,,true
+45.28,9.736,RuleEngine (assinatura),registrar_queda,true
+45.30,9.762,,,true
+45.32,9.810,,,true
+45.34,9.801,,,true
+45.36,9.902,,,true
+45.38,9.797,RuleEngine (assinatura),registrar_queda,true
+45.40,9.758,,,true
+45.42,9.811,,,true
+45.44,9.906,,,true
+45.46,9.741,,,true
+45.48,9.857,RuleEngine (assinatura),registrar_queda,true
+45.50,9.733,,,true
+45.52,9.809,,,true
+45.54,9.766,,,true
+45.56,9.843,,,true
+45.58,9.858,RuleEngine (assinatura),registrar_queda,true
+45.60,9.934,,,true
+45.62,9.790,,,true
+45.64,9.753,,,true
+45.66,9.821,,,true
+45.68,9.749,RuleEngine (assinatura),registrar_queda,true
+45.70,9.727,,,true
+45.72,9.667,,,true
+45.74,9.788,,,true
+45.76,9.875,,,true
+45.78,9.930,RuleEngine (assinatura),registrar_queda,true
+45.80,9.778,,,true
+45.82,9.953,,,true
+45.84,9.829,,,true
+45.86,9.736,,,true
+45.88,9.749,RuleEngine (assinatura),seguir,true
+45.90,9.864,,,true
+45.92,9.603,,,true
+45.94,9.899,,,true
+45.96,9.748,,,true
+45.98,9.726,RuleEngine (assinatura),seguir,true
+46.00,9.895,,,true
+46.02,9.924,,,true
+46.04,9.796,,,true
+46.06,9.746,,,true
+46.08,9.709,RuleEngine (assinatura),seguir,true
+46.10,9.728,,,true
+46.12,9.837,,,true
+46.14,9.868,,,true
+46.16,9.863,,,true
+46.18,9.768,RuleEngine (assinatura),seguir,true
+46.20,9.798,,,true
+46.22,9.767,,,true
+46.24,9.810,,,true
+46.26,9.862,,,true
+46.28,9.723,RuleEngine (assinatura),seguir,true
+46.30,9.710,,,true
+46.32,9.774,,,true
+46.34,9.841,,,true
+46.36,9.907,,,true
+46.38,9.803,RuleEngine (assinatura),seguir,true
+46.40,9.738,,,true
+46.42,9.748,,,true
+46.44,9.750,,,true
+46.46,9.867,,,true
+46.48,9.881,RuleEngine (assinatura),seguir,true
+46.50,9.725,,,true
+46.52,9.783,,,true
+46.54,9.740,,,true
+46.56,9.941,,,true
+46.58,9.781,RuleEngine (assinatura),seguir,true
+46.60,9.890,,,true
+46.62,9.775,,,true
+46.64,9.695,,,true
+46.66,9.817,,,true
+46.68,9.892,RuleEngine (assinatura),seguir,true
+46.70,9.825,,,true
+46.72,9.745,,,true
+46.74,9.715,,,true
+46.76,9.842,,,true
+46.78,9.813,RuleEngine (assinatura),seguir,true
+46.80,9.913,,,true
+46.82,9.909,,,true
+46.84,9.748,,,true
+46.86,9.802,,,true
+46.88,9.792,RuleEngine (assinatura),seguir,true
+46.90,9.733,,,true
+46.92,9.671,,,true
+46.94,9.807,,,true
+46.96,9.842,,,true
+46.98,9.834,RuleEngine (assinatura),seguir,true
+47.00,9.847,,,true
+47.02,9.853,,,true
+47.04,9.757,,,true
+47.06,9.703,,,true
+47.08,9.721,RuleEngine (assinatura),seguir,true
+47.10,9.933,,,true
+47.12,9.813,,,true
+47.14,9.804,,,true
+47.16,9.726,,,true
+47.18,9.779,RuleEngine (assinatura),seguir,true
+47.20,9.832,,,true
+47.22,9.864,,,true
+47.24,9.970,,,true
+47.26,9.786,,,true
+47.28,9.824,RuleEngine (assinatura),seguir,true
+47.30,9.909,,,true
+47.32,9.806,,,true
+47.34,9.812,,,true
+47.36,9.770,,,true
+47.38,9.855,RuleEngine (assinatura),seguir,true
+47.40,9.714,,,true
+47.42,9.755,,,true
+47.44,9.832,,,true
+47.46,9.857,,,true
+47.48,9.913,RuleEngine (assinatura),seguir,true
+47.50,9.870,,,true
+47.52,9.747,,,true
+47.54,9.739,,,true
+47.56,9.824,,,true
+47.58,9.647,RuleEngine (assinatura),seguir,true
+47.60,9.790,,,true
+47.62,9.877,,,true
+47.64,9.767,,,true
+47.66,9.828,,,true
+47.68,9.819,RuleEngine (assinatura),seguir,true
+47.70,9.726,,,true
+47.72,9.772,,,true
+47.74,9.801,,,true
+47.76,9.842,,,true
+47.78,9.986,RuleEngine (assinatura),seguir,true
+47.80,9.859,,,true
+47.82,9.803,,,true
+47.84,9.796,,,true
+47.86,9.751,,,true
+47.88,9.838,RuleEngine (assinatura),seguir,true
+47.90,9.890,,,true
+47.92,9.876,,,true
+47.94,9.897,,,true
+47.96,9.825,,,true
+47.98,9.826,RuleEngine (assinatura),seguir,true
+48.00,9.804,,,true
+48.02,9.769,,,true
+48.04,9.808,,,true
+48.06,9.824,,,true
+48.08,9.841,RuleEngine (assinatura),seguir,true
+48.10,9.811,,,true
+48.12,9.724,,,true
+48.14,9.956,,,true
+48.16,9.720,,,true
+48.18,9.734,RuleEngine (assinatura),seguir,true
+48.20,9.851,,,true
+48.22,9.886,,,true
+48.24,9.875,,,true
+48.26,9.963,,,true
+48.28,9.870,RuleEngine (assinatura),seguir,true
+48.30,9.777,,,true
+48.32,9.734,,,true
+48.34,9.701,,,true
+48.36,9.759,,,true
+48.38,9.802,RuleEngine (assinatura),seguir,true
+48.40,9.870,,,true
+48.42,9.691,,,true
+48.44,9.996,,,true
+48.46,9.832,,,true
+48.48,45.027,RuleEngine (assinatura),seguir,true
+48.50,9.771,,,true
+48.52,9.941,,,true
+48.54,9.811,,,true
+48.56,9.676,,,true
+48.58,9.836,RuleEngine (assinatura),seguir,true
+48.60,9.781,,,true
+48.62,9.743,,,true
+48.64,9.803,,,true
+48.66,9.798,,,true
+48.68,9.771,RuleEngine (assinatura),seguir,true
+48.70,9.868,,,true
+48.72,9.814,,,true
+48.74,9.856,,,true
+48.76,9.846,,,true
+48.78,9.856,RuleEngine (assinatura),seguir,true
+48.80,9.664,,,true
+48.82,9.963,,,true
+48.84,9.804,,,true
+48.86,9.869,,,true
+48.88,9.835,RuleEngine (assinatura),seguir,true
+48.90,9.734,,,true
+48.92,9.825,,,true
+48.94,9.677,,,true
+48.96,9.840,,,true
+48.98,9.811,RuleEngine (assinatura),seguir,true
+49.00,9.759,,,true
+49.02,9.818,,,true
+49.04,9.789,,,true
+49.06,9.696,,,true
+49.08,9.809,RuleEngine (assinatura),seguir,true
+49.10,9.876,,,true
+49.12,9.703,,,true
+49.14,9.761,,,true
+49.16,9.764,,,true
+49.18,9.787,RuleEngine (assinatura),seguir,true
+49.20,9.745,,,true
+49.22,9.791,,,true
+49.24,9.851,,,true
+49.26,9.842,,,true
+49.28,9.800,RuleEngine (assinatura),seguir,true
+49.30,9.846,,,true
+49.32,9.781,,,true
+49.34,9.678,,,true
+49.36,9.918,,,true
+49.38,9.885,RuleEngine (assinatura),seguir,true
+49.40,9.868,,,true
+49.42,9.901,,,true
+49.44,9.666,,,true
+49.46,9.746,,,true
+49.48,9.812,RuleEngine (assinatura),seguir,true
+49.50,9.785,,,true
+49.52,9.936,,,true
+49.54,9.709,,,true
+49.56,9.787,,,true
+49.58,9.818,RuleEngine (assinatura),seguir,true
+49.60,9.873,,,true
+49.62,9.779,,,true
+49.64,9.754,,,true
+49.66,9.662,,,true
+49.68,9.883,RuleEngine (assinatura),seguir,true
+49.70,9.740,,,true
+49.72,9.884,,,true
+49.74,9.854,,,true
+49.76,9.858,,,true
+49.78,9.901,RuleEngine (assinatura),seguir,true
+49.80,9.854,,,true
+49.82,9.741,,,true
+49.84,9.846,,,true
+49.86,9.837,,,true
+49.88,9.856,RuleEngine (assinatura),seguir,true
+49.90,9.811,,,true
+49.92,9.630,,,true
+49.94,9.795,,,true
+49.96,9.725,,,true
+49.98,9.858,RuleEngine (assinatura),seguir,true
+50.00,9.915,,,true
+50.02,9.914,,,true
+50.04,9.887,,,true
+50.06,9.856,,,true
+50.08,9.782,RuleEngine (assinatura),seguir,true
+50.10,9.759,,,true
+50.12,9.764,,,true
+50.14,9.714,,,true
+50.16,9.667,,,true
+50.18,9.848,RuleEngine (assinatura),seguir,true
+50.20,9.845,,,true
+50.22,9.865,,,true
+50.24,9.854,,,true
+50.26,9.863,,,true
+50.28,9.769,RuleEngine (assinatura),seguir,true
+50.30,9.837,,,true
+50.32,9.801,,,true
+50.34,9.859,,,true
+50.36,9.762,,,true
+50.38,9.724,RuleEngine (assinatura),seguir,true
+50.40,9.892,,,true
+50.42,9.876,,,true
+50.44,9.894,,,true
+50.46,9.848,,,true
+50.48,9.857,RuleEngine (assinatura),seguir,true
+50.50,9.930,,,true
+50.52,9.779,,,true
+50.54,9.851,,,true
+50.56,9.737,,,true
+50.58,9.737,RuleEngine (assinatura),seguir,true
+50.60,9.740,,,true
+50.62,9.857,,,true
+50.64,9.842,,,true
+50.66,9.863,,,true
+50.68,9.810,RuleEngine (assinatura),seguir,true
+50.70,9.871,,,true
+50.72,9.893,,,true
+50.74,9.792,,,true
+50.76,9.719,,,true
+50.78,9.741,RuleEngine (assinatura),seguir,true
+50.80,9.831,,,true
+50.82,9.719,,,true
+50.84,9.798,,,true
+50.86,9.701,,,true
+50.88,9.931,RuleEngine (assinatura),seguir,true
+50.90,9.931,,,true
+50.92,9.787,,,true
+50.94,9.778,,,true
+50.96,9.827,,,true
+50.98,9.801,RuleEngine (assinatura),seguir,true
+51.00,9.732,,,true
+51.02,9.852,,,true
+51.04,9.793,,,true
+51.06,9.867,,,true
+51.08,9.865,RuleEngine (assinatura),seguir,true
+51.10,9.856,,,true
+51.12,9.729,,,true
+51.14,9.805,,,true
+51.16,9.826,,,true
+51.18,9.876,RuleEngine (assinatura),seguir,true
+51.20,9.876,,,true
+51.22,9.851,,,true
+51.24,9.814,,,true
+51.26,9.883,,,true
+51.28,9.680,RuleEngine (assinatura),seguir,true
+51.30,9.872,,,true
+51.32,9.844,,,true
+51.34,9.843,,,true
+51.36,9.801,,,true
+51.38,9.913,RuleEngine (assinatura),seguir,true
+51.40,9.752,,,true
+51.42,9.692,,,true
+51.44,9.776,,,true
+51.46,9.690,,,true
+51.48,9.868,RuleEngine (assinatura),seguir,true
+51.50,9.775,,,true
+51.52,9.768,,,true
+51.54,9.678,,,true
+51.56,9.856,,,true
+51.58,9.783,RuleEngine (assinatura),seguir,true
+51.60,9.753,,,true
+51.62,9.760,,,true
+51.64,9.738,,,true
+51.66,9.804,,,true
+51.68,9.924,RuleEngine (assinatura),seguir,true
+51.70,9.716,,,true
+51.72,9.922,,,true
+51.74,9.843,,,true
+51.76,9.877,,,true
+51.78,9.736,RuleEngine (assinatura),seguir,true
+51.80,9.846,,,true
+51.82,9.845,,,true
+51.84,9.923,,,true
+51.86,9.893,,,true
+51.88,9.778,RuleEngine (assinatura),seguir,true
+51.90,9.872,,,true
+51.92,9.892,,,true
+51.94,9.780,,,true
+51.96,9.750,,,true
+51.98,9.813,RuleEngine (assinatura),seguir,true
+52.00,9.780,,,true
+52.02,9.855,,,true
+52.04,9.799,,,true
+52.06,9.804,,,true
+52.08,9.747,RuleEngine (assinatura),seguir,true
+52.10,9.838,,,true
+52.12,9.806,,,true
+52.14,9.678,,,true
+52.16,9.894,,,true
+52.18,9.901,RuleEngine (assinatura),seguir,true
+52.20,9.753,,,true
+52.22,9.806,,,true
+52.24,9.820,,,true
+52.26,9.895,,,true
+52.28,9.824,RuleEngine (assinatura),seguir,true
+52.30,9.860,,,true
+52.32,9.820,,,true
+52.34,9.866,,,true
+52.36,9.897,,,true
+52.38,9.754,RuleEngine (assinatura),seguir,true
+52.40,9.838,,,true
+52.42,9.679,,,true
+52.44,9.841,,,true
+52.46,9.868,,,true
+52.48,9.829,RuleEngine (assinatura),seguir,true
+52.50,9.780,,,true
+52.52,9.814,,,true
+52.54,9.764,,,true
+52.56,9.791,,,true
+52.58,9.849,RuleEngine (assinatura),seguir,true
+52.60,9.777,,,true
+52.62,9.853,,,true
+52.64,9.838,,,true
+52.66,9.697,,,true
+52.68,9.819,RuleEngine (assinatura),seguir,true
+52.70,9.972,,,true
+52.72,9.730,,,true
+52.74,9.815,,,true
+52.76,9.808,,,true
+52.78,9.720,RuleEngine (assinatura),seguir,true
+52.80,9.761,,,true
+52.82,9.900,,,true
+52.84,9.703,,,true
+52.86,9.900,,,true
+52.88,9.853,RuleEngine (assinatura),seguir,true
+52.90,9.931,,,true
+52.92,9.750,,,true
+52.94,9.815,,,true
+52.96,9.927,,,true
+52.98,9.875,RuleEngine (assinatura),seguir,true
+53.00,9.837,,,true
+53.02,9.976,,,true
+53.04,9.718,,,true
+53.06,9.744,,,true
+53.08,9.846,RuleEngine (assinatura),seguir,true
+53.10,9.802,,,true
+53.12,9.728,,,true
+53.14,9.935,,,true
+53.16,9.867,,,true
+53.18,9.909,RuleEngine (assinatura),seguir,true
+53.20,9.786,,,true
+53.22,9.822,,,true
+53.24,9.827,,,true
+53.26,9.857,,,true
+53.28,9.823,RuleEngine (assinatura),seguir,true
+53.30,9.800,,,true
+53.32,9.785,,,true
+53.34,9.697,,,true
+53.36,9.811,,,true
+53.38,9.768,RuleEngine (assinatura),seguir,true
+53.40,9.788,,,true
+53.42,9.730,,,true
+53.44,9.650,,,true
+53.46,9.699,,,true
+53.48,9.688,RuleEngine (assinatura),seguir,true

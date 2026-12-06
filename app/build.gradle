@@ -51,5 +51,7 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+    // org.json real nos testes de JVM (no android.jar de teste os métodos são só stubs)
+    testImplementation 'org.json:json:20240303'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.0'
 }

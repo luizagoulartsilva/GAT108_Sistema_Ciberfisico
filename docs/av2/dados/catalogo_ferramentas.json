@@ -1,0 +1,112 @@
+[
+  {
+    "name": "registrar_queda",
+    "description": "Registra uma queda: impacto seguido de imobilidade. Abre a confirmação \"você está bem?\".",
+    "parameters": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "instante_ms": {
+          "description": "carimbo do impacto (relógio do aparelho)",
+          "type": "integer",
+          "minimum": 0
+        },
+        "justificativa": {
+          "minLength": 1,
+          "description": "explicação legível",
+          "type": "string",
+          "maxLength": 240
+        },
+        "pico_ms2": {
+          "maximum": 160,
+          "description": "|a| máxima do impacto, m/s²",
+          "type": "number",
+          "minimum": 0
+        },
+        "confianca": {
+          "maximum": 1,
+          "description": "probabilidade/força da evidência, 0..1",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "pico_ms2",
+        "instante_ms",
+        "confianca",
+        "justificativa"
+      ]
+    }
+  },
+  {
+    "name": "registrar_imobilidade",
+    "description": "Registra imobilidade prolongada sem impacto.",
+    "parameters": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "duracao_s": {
+          "maximum": 3600,
+          "description": "duração observada, s",
+          "type": "number",
+          "minimum": 0
+        },
+        "justificativa": {
+          "minLength": 1,
+          "description": "explicação legível",
+          "type": "string",
+          "maxLength": 240
+        },
+        "confianca": {
+          "maximum": 1,
+          "description": "0..1",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "duracao_s",
+        "confianca",
+        "justificativa"
+      ]
+    }
+  },
+  {
+    "name": "seguir_monitorando",
+    "description": "Nada a fazer: movimento normal ou impacto ainda em análise.",
+    "parameters": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {"justificativa": {
+        "minLength": 1,
+        "description": "explicação legível",
+        "type": "string",
+        "maxLength": 240
+      }},
+      "required": ["justificativa"]
+    }
+  },
+  {
+    "name": "declarar_evidencia_insuficiente",
+    "description": "Abstenção: a evidência é fraca ou contraditória para decidir. O agente recua para o piso determinístico.",
+    "parameters": {
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "motivo": {
+          "minLength": 1,
+          "description": "por que não decidir",
+          "type": "string",
+          "maxLength": 240
+        },
+        "confianca": {
+          "maximum": 1,
+          "description": "0..1, opcional",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": ["motivo"]
+    }
+  }
+]

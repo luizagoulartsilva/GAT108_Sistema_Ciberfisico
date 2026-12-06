@@ -51,5 +51,24 @@ Os cenários de queda de `FallMonitorScenarioTest` usam relógio injetado e seme
 ## Limitações conhecidas
 - Os limiares da queda (D-12) são de partida e **não foram calibrados com quedas reais**.
 - Se o sistema matar o processo durante a contagem, o alerta não sai (D-13).
-- `LocalEngine` ainda não executa modelo algum: só verifica a existência do arquivo e compara |a| com um limiar. Ele não está ligado ao app em campo; a comparação "o modelo agregou algo?" da Cap. 10 precisa de um modelo real (LiteRT-LM) para ter significado.
+- O motor com modelo é uma regressão logística (não um modelo de linguagem). `LocalEngine` permanece só como stub do teste de contrato.
+- Ensaio cego e speedup usam cenários sintéticos; nenhuma queda real foi gravada.
 - Imobilidade prolongada fora da rotina ainda não gera alerta; o aprendizado de rotina é só informativo.
+
+## AV2 — o que foi acrescentado (06/12/2026)
+
+| Capacidade | Onde | Na tela |
+|---|---|---|
+| 8 Agente | `agent/ToolCatalog`, `OutputValidator`, `FallModelEngine`, `FallModel`, `AgentLoop` (orçamento 50 ms) | cartão **Agente e modelo**: JSON da última chamada, contadores de inválidas/estouros/abstenções, **Ligar modelo** / **DESLIGAR modelo** |
+| Malha térmica | `realtime/ThermalGovernor`, `SensorService.thermalTick` | cartão **Malha térmica**: temperatura, nível, período de T1; **Simular aquecimento** / **Esfriar** |
+| 9 Frota | `cooperation/FleetNode` (HTTP na porta 8765), `docs/frota/no_frota.py` | cartão **Frota**: meu IP, **Sincronizar relógio**, **Enviar queda de teste**, eventos fundidos |
+| 10 Validação | `simulation/BlindTrial`, `VariedScenarioGenerator`, `SpeedupBenchmark` | cartão **Validação**: **Ensaio cego**, **Medir speedup** |
+
+Números e figuras: `docs/av2/RESULTADOS_AV2.md` e `docs/images/av2/`. Decisões: D-16 a D-19.
+
+### Roteiro de demonstração (AV2)
+1. Iniciar monitoramento → **Ligar modelo** (treina no aparelho em ~1 s) → **Simular queda**: o cartão Agente mostra a chamada `registrar_queda` do modelo.
+2. **DESLIGAR modelo** com o monitor rodando → **Simular queda** de novo: o log mostra "Motor ativo: Modelo → RuleEngine (motor indisponível)" e a queda é detectada.
+3. **Simular aquecimento**: em ~10–20 s o log mostra a malha térmica mudando T1 para 40 e 50 ms e pausando o modelo; **Esfriar** volta.
+4. Frota (celular + notebook): o celular abre o ponto de acesso e o notebook conecta nele. No notebook: `python docs/frota/no_frota.py servir --deslocar 3000` (permita o Python no firewall do Windows). No celular: digitar o IP do notebook → **Sincronizar relógio** (deriva ≈ +3000 ms na tela). Agora uma queda "vista pelos dois": tecle `q` + Enter no notebook no instante em que (a) soltar o celular sobre a almofada, ou (b) tocar **Enviar queda de teste** logo em seguida (menos de 2 s). Quando o celular detecta a queda ele avisa a frota sozinho; o notebook imprime `fundido: True, fundido_sem_correcao: False` (sem corrigir a deriva de 3 s seriam 2 alertas). Com dois celulares: os dois no mesmo ponto de acesso, sincronize um com o outro e solte os dois juntos sobre a almofada.
+5. **Ensaio cego** e **Medir speedup** (~1 min) para mostrar os números no próprio aparelho.

@@ -119,3 +119,35 @@
 - **Motivo:** "Ci medido, nao afirmado" (Cap. 6); quedas reais sao dificeis de repetir e perigosas, e os cenarios tornam o ensaio reproduzivel (Cap. 5).
 - **Consequencias:** Ci = maximo observado (estimativa conservadora, nao prova de WCET); analise uniprocessador sem bloqueio. Os cenarios sao aproximacoes fisicas, nao dados reais, e devem ser rotulados como simulacao no relatorio e na apresentacao. Corrigido tambem `LeaderClusterer.predict()` (distancia infinita sem cluster aprendido lancava excecao).
 - **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-16 - Catalogo de ferramentas JSON, validador de saida e motor com modelo substituivel
+- **Data:** 06/12/2026
+- **Decisao:** Todo motor responde com uma chamada JSON `{"ferramenta","argumentos"}` de um catalogo de 4 ferramentas (`registrar_queda`, `registrar_imobilidade`, `seguir_monitorando`, `declarar_evidencia_insuficiente`), conferida pelo `OutputValidator` (extrai da primeira `{` a ultima `}`, confere ferramenta, obrigatorios, tipos, faixas e campos extras) e contada. O motor com modelo e um `FallModelEngine`: regressao logistica sobre 8 caracteristicas fisicas (pico, queda livre, variancia pos-impacto, mudanca de orientacao...), gravada em arquivo JSON no diretorio do app. O `AgentLoop` roda o modelo numa thread com orcamento de 50 ms; estouro, excecao, saida invalida, arquivo ausente ou abstencao do modelo levam ao `SignatureRuleEngine` (piso).
+- **Alternativas consideradas:** LiteRT-LM com modelo de linguagem (D-06); manter o `LocalEngine` stub.
+- **Motivo:** sem modelo que rode, "desligar o modelo em execucao" e a comparacao da Cap. 10 nao tinham significado. Um LLM nao cabia no prazo e nao e versionavel; a regressao logistica treina no aparelho em ~1 s a partir das sementes de ajuste.
+- **Consequencias:** nao e um modelo de linguagem; a abstencao e por limiar (p entre 0,35 e 0,65), nao calibrada por predicao conforme. O arquivo do modelo nao e versionado: e gerado pelo botao "Ligar modelo". O `LocalEngine` antigo continua so como stub do teste de contrato.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-17 - Malha termica
+- **Data:** 06/12/2026
+- **Decisao:** `ThermalGovernor` le a temperatura da bateria a cada 2 s e reconfigura o periodo de T1 (20 -> 40 -> 50 ms) e pausa o modelo acima de 42 °C, com histerese (sobe 39/42, desce 40,5/37,5).
+- **Alternativas consideradas:** `PowerManager.getThermalHeadroom` (API 30+ e nem todo fabricante implementa); reduzir apenas a UI.
+- **Motivo:** requisito "Aquecimento" e "Protecao do aparelho"; o modelo e acessorio e e o primeiro a sair; 20 Hz ainda pegam o impacto e a janela de 1,5 s.
+- **Consequencias:** na demonstracao o aquecimento e simulado (deslocamento somado a leitura real, rotulado). A curva malha aberta x fechada do relatorio vem de uma planta termica simulada (tau = 120 s), nao de medicao.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-18 - Frota por HTTP minimo na rede local
+- **Data:** 06/12/2026
+- **Decisao:** `FleetNode` (socket puro, porta 8765): `GET /tempo` (4 carimbos, fica a troca de menor atraso), `POST /alerta` (fusao se Δt corrigido <= 2 s e distancia <= 50 m), `GET /estado`. Um no em Python (`docs/frota/no_frota.py`) fala o mesmo protocolo para usar o notebook como segundo no.
+- **Alternativas consideradas:** Wi-Fi Direct/Nearby (mais codigo e permissoes), MQTT (precisa de broker).
+- **Motivo:** o enunciado pede transporte HTTP minimo; a rede da universidade isola clientes, por isso um aparelho abre o ponto de acesso.
+- **Consequencias:** o alerta entre nos leva posicao em claro dentro da rede local (registrar no modelo de ameaca). Deriva medida em teste com sockets reais em localhost (deriva injetada); com aparelhos reais o numero vem da tela.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-19 - Ensaio cego e speedup medido
+- **Data:** 06/12/2026
+- **Decisao:** separacao congelada em 06/12/2026: ajuste com sementes 1-800, avaliacao com 400 cenarios retidos (sementes 100000-100399) de 9 tipos com parametros sorteados (inclusive casos-limite: queda lenta, sentar com forca, deitar rapido). Os 4 motores sao avaliados nos mesmos dados, decidindo a cada 100 ms. Speedup: reprocessar o ensaio com 1-8 threads, 5 repeticoes cada apos aquecimento; P por minimos quadrados sobre Amdahl e Karp-Flatt.
+- **Alternativas consideradas:** manter o `AmdahlLawTest` teorico (P arbitrado); dados reais de queda (nao ha).
+- **Motivo:** o enunciado pede metricas nos dois motores e speedup medido com dispersao.
+- **Consequencias:** os dados sao sinteticos; o "cego" e de separacao (o modelo nunca viu as sementes de avaliacao), nao de origem. O speedup do relatorio foi medido no computador de desenvolvimento (4 nucleos); o botao "Medir speedup" repete no aparelho.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.

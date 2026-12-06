@@ -1,0 +1,5 @@
+motor,vp,fp,vn,fn,acuracia,precisao,sensibilidade,f1,decisoes,invalidas,abstencoes,ms_por_decisao
+RuleEngine AV1 (limiar 28 m/s²),17,17,249,117,0.6650,0.5000,0.1269,0.2024,40434,0,0,0.0530
+SignatureRuleEngine (determinístico),81,0,266,53,0.8675,1.0000,0.6045,0.7535,40434,0,0,0.0590
+Modelo logístico (sozinho),98,10,256,36,0.8850,0.9074,0.7313,0.8099,40434,0,1891,0.0589
+Modelo + piso determinístico (app),100,10,256,34,0.8900,0.9091,0.7463,0.8197,40434,0,1891,0.0357

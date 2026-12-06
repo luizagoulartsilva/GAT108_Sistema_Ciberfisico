@@ -1,14 +1,23 @@
 package br.ufla.gat108.safety;
 
+import br.ufla.gat108.agent.FallModel;
+import br.ufla.gat108.agent.FallModelEngine;
+import br.ufla.gat108.cooperation.FleetNode;
 import br.ufla.gat108.domain.Fix;
 import br.ufla.gat108.domain.InvalidDomainException;
 import br.ufla.gat108.domain.Track;
+import br.ufla.gat108.learning.FallModelTrainer;
 import br.ufla.gat108.realtime.Profiler;
+import br.ufla.gat108.realtime.ThermalGovernor;
 import br.ufla.gat108.reconciliation.KinematicReconciler;
 import br.ufla.gat108.simulation.ScenarioGenerator;
 import br.ufla.gat108.simulation.ScenarioKind;
 
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -38,7 +47,14 @@ public final class SafetyRuntime {
 
     private final Track track = new Track(500);          // 10 s a 50 Hz
     private final Profiler profiler = new Profiler();
-    private final FallMonitor monitor = new FallMonitor(track, new KinematicReconciler(), profiler);
+    public static final String MODEL_FILE = "modelo_queda.json";
+
+    private final FallModelEngine modelEngine = new FallModelEngine(null);
+    private final FallMonitor monitor = new FallMonitor(track, new KinematicReconciler(), profiler, modelEngine);
+    private final ThermalGovernor thermal = new ThermalGovernor();
+    private volatile double thermalSimOffsetC;
+    private volatile FleetNode fleet;
+    private volatile File filesDir;
     private final AtomicInteger droppedSamples = new AtomicInteger();
 
     private final Object scenarioLock = new Object();
@@ -49,6 +65,95 @@ public final class SafetyRuntime {
     private volatile double scenarioProgress;
 
     private SafetyRuntime() { }
+
+    /** Chamado pela Activity e pelo serviço com o diretório privado do app (onde mora o arquivo do modelo). */
+    public synchronized void init(File appFilesDir, String deviceLabel) {
+        if (filesDir != null) {
+            return;
+        }
+        filesDir = appFilesDir;
+        modelEngine.setModelFile(new File(appFilesDir, MODEL_FILE));
+        String id = (deviceLabel == null || deviceLabel.isEmpty() ? "no" : deviceLabel.replaceAll("[^A-Za-z0-9]", ""))
+                + "-" + Integer.toHexString((int) (System.nanoTime() & 0xfff));
+        fleet = new FleetNode(id, FleetNode.DEFAULT_PORT, System::currentTimeMillis);
+        fleet.setLog(line -> monitor.note(line, System.currentTimeMillis()));
+        monitor.setFallListener((impactAt, peak, where, sim) -> {
+            FleetNode f = fleet;
+            if (f == null) {
+                return;
+            }
+            double lat = where != null ? where.latitude() : DEFAULT_LAT;
+            double lon = where != null ? where.longitude() : DEFAULT_LON;
+            f.recordLocalAlert(impactAt, lat, lon, peak);
+            if (!f.peers().isEmpty()) {
+                // rede fora da thread do agente: o envio não pode atrasar a T3
+                new Thread(() -> f.broadcastAlert(new FleetNode.Alert(f.id(), impactAt, lat, lon, peak)), "fleet-send").start();
+            }
+        });
+    }
+
+    public FallModelEngine modelEngine() { return modelEngine; }
+    public ThermalGovernor thermal() { return thermal; }
+    public FleetNode fleet() { return fleet; }
+    public double thermalSimOffsetC() { return thermalSimOffsetC; }
+    public void setThermalSimOffsetC(double c) { thermalSimOffsetC = Math.max(0, Math.min(15, c)); }
+
+    private volatile boolean heatingSim;
+    /** Aquecimento simulado para a demonstração: o deslocamento sobe 1 °C a cada leitura (2 s) até +12 °C. */
+    public void setHeatingSim(boolean on) { heatingSim = on; }
+    public boolean heatingSim() { return heatingSim; }
+
+    /** Um passo da malha térmica (chamado pelo serviço a cada 2 s). Devolve o nível resultante. */
+    public ThermalGovernor.Level thermalStep(double batteryTempC, long nowMs) {
+        double off = thermalSimOffsetC;
+        off = heatingSim ? Math.min(12, off + 1.0) : Math.max(0, off - 1.0);
+        thermalSimOffsetC = off;
+        ThermalGovernor.Level lv = thermal.update(batteryTempC + off, nowMs);
+        modelEngine.setPaused(!lv.modelAllowed, lv.modelAllowed ? "" : "malha térmica (nível " + lv + ")");
+        for (String line : thermal.drainTransitions()) {
+            monitor.note(line + (off > 0 ? String.format(Locale.US, " [inclui +%.0f °C simulados]", off) : ""), nowMs);
+        }
+        return lv;
+    }
+
+    public boolean modelInstalled() {
+        File f = modelEngine.modelFile();
+        return f != null && f.isFile();
+    }
+
+    /**
+     * "Ligar modelo": treina a regressão logística no aparelho (sementes de ajuste do ensaio cego, ~1 s) e grava
+     * o arquivo. Chamar fora da thread principal.
+     */
+    public String installModel() {
+        File f = modelEngine.modelFile();
+        if (f == null) {
+            return "Diretório do app ainda não conhecido";
+        }
+        try {
+            long t0 = System.nanoTime();
+            String stamp = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date());
+            FallModel m = FallModelTrainer.train(br.ufla.gat108.simulation.BlindTrial.TRAIN_FROM,
+                    br.ufla.gat108.simulation.BlindTrial.TRAIN_TO, stamp);
+            m.save(f);
+            String msg = String.format(Locale.US, "Modelo treinado no aparelho em %.0f ms (%d exemplos) e gravado em %s (%d bytes)",
+                    (System.nanoTime() - t0) / 1e6, m.trainSamples(), f.getName(), f.length());
+            monitor.note(msg, System.currentTimeMillis());
+            return msg;
+        } catch (Exception e) {
+            return "Falha ao treinar/gravar o modelo: " + e.getMessage();
+        }
+    }
+
+    /** "DESLIGAR o modelo em execução": apaga o arquivo. O agente recua para o determinístico no próximo ciclo. */
+    public String removeModel() {
+        File f = modelEngine.modelFile();
+        boolean ok = f != null && f.isFile() && f.delete();
+        String msg = ok ? "Arquivo do modelo APAGADO com o monitor rodando — próximo ciclo segue pelo motor determinístico"
+                : "Nenhum arquivo de modelo para apagar";
+        monitor.note(msg, System.currentTimeMillis());
+        return msg;
+    }
 
     public Track track() { return track; }
     public Profiler profiler() { return profiler; }

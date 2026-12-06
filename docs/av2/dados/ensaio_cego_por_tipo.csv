@@ -1,0 +1,37 @@
+motor,tipo,queda_real,n,alertas
+RuleEngine AV1 (limiar 28 m/s²),QUEDA,true,64,13
+RuleEngine AV1 (limiar 28 m/s²),QUEDA_LENTA,true,43,0
+RuleEngine AV1 (limiar 28 m/s²),QUEDA_COM_TREMOR,true,27,4
+RuleEngine AV1 (limiar 28 m/s²),TROPECO,false,53,6
+RuleEngine AV1 (limiar 28 m/s²),PULO,false,38,4
+RuleEngine AV1 (limiar 28 m/s²),SENTAR_FORTE,false,52,0
+RuleEngine AV1 (limiar 28 m/s²),DEITAR_RAPIDO,false,20,0
+RuleEngine AV1 (limiar 28 m/s²),PICO_ISOLADO,false,37,7
+RuleEngine AV1 (limiar 28 m/s²),CAMINHADA,false,66,0
+SignatureRuleEngine (determinístico),QUEDA,true,64,64
+SignatureRuleEngine (determinístico),QUEDA_LENTA,true,43,0
+SignatureRuleEngine (determinístico),QUEDA_COM_TREMOR,true,27,17
+SignatureRuleEngine (determinístico),TROPECO,false,53,0
+SignatureRuleEngine (determinístico),PULO,false,38,0
+SignatureRuleEngine (determinístico),SENTAR_FORTE,false,52,0
+SignatureRuleEngine (determinístico),DEITAR_RAPIDO,false,20,0
+SignatureRuleEngine (determinístico),PICO_ISOLADO,false,37,0
+SignatureRuleEngine (determinístico),CAMINHADA,false,66,0
+Modelo logístico (sozinho),QUEDA,true,64,64
+Modelo logístico (sozinho),QUEDA_LENTA,true,43,14
+Modelo logístico (sozinho),QUEDA_COM_TREMOR,true,27,20
+Modelo logístico (sozinho),TROPECO,false,53,0
+Modelo logístico (sozinho),PULO,false,38,0
+Modelo logístico (sozinho),SENTAR_FORTE,false,52,0
+Modelo logístico (sozinho),DEITAR_RAPIDO,false,20,10
+Modelo logístico (sozinho),PICO_ISOLADO,false,37,0
+Modelo logístico (sozinho),CAMINHADA,false,66,0
+Modelo + piso determinístico (app),QUEDA,true,64,64
+Modelo + piso determinístico (app),QUEDA_LENTA,true,43,14
+Modelo + piso determinístico (app),QUEDA_COM_TREMOR,true,27,22
+Modelo + piso determinístico (app),TROPECO,false,53,0
+Modelo + piso determinístico (app),PULO,false,38,0
+Modelo + piso determinístico (app),SENTAR_FORTE,false,52,0
+Modelo + piso determinístico (app),DEITAR_RAPIDO,false,20,10
+Modelo + piso determinístico (app),PICO_ISOLADO,false,37,0
+Modelo + piso determinístico (app),CAMINHADA,false,66,0

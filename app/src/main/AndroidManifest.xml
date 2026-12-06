@@ -10,6 +10,10 @@
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- Frota multi-no (Cap. 9): HTTP minimo entre aparelhos na mesma rede local, sem nuvem -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Fluxo de queda: confirmacao com tela cheia, alarme e alerta por SMS (D-11) -->
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />

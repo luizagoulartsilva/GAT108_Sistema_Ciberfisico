@@ -162,7 +162,7 @@ class LeaderClustererTest {
         Random rand = new Random(12345);
 
         // Força coleta de lixo inicial para baseline
-        System.gc();
+        settleHeap();
         long initialHeap = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
 
         long startTime = System.currentTimeMillis();
@@ -180,7 +180,7 @@ class LeaderClustererTest {
         }
         long elapsedTime = System.currentTimeMillis() - startTime;
 
-        System.gc();
+        settleHeap();
         long finalHeap = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
         long heapDifferenceBytes = Math.abs(finalHeap - initialHeap);
 
@@ -206,5 +206,17 @@ class LeaderClustererTest {
 
         assertThrows(InvalidDomainException.class, () -> clusterer.predict(null, 100.0));
         assertThrows(InvalidDomainException.class, () -> clusterer.predict(new Place(0, 0, 0), -1.0));
+    }
+
+    /** Várias coletas com pausa: uma só chamada a System.gc() é dica e deixava o teste instável sob carga. */
+    private static void settleHeap() {
+        for (int i = 0; i < 5; i++) {
+            System.gc();
+            try {
+                Thread.sleep(40);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 }
