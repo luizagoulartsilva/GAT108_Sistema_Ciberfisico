@@ -22,8 +22,14 @@ public class KeyStoreManager {
      * Obtém ou gera uma chave secreta AES para cifragem autenticada.
      */
     public static SecretKey getOrCreateSecretKey() {
+        KeyStore keyStore;
         try {
-            KeyStore keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
+            keyStore = KeyStore.getInstance(KEYSTORE_PROVIDER);
+        } catch (Throwable providerMissing) {
+            // Só a AUSÊNCIA do provedor (JVM dos testes de unidade) autoriza a chave em memória.
+            return fallbackKey();
+        }
+        try {
             keyStore.load(null);
 
             if (keyStore.containsAlias(KEY_ALIAS)) {
@@ -46,19 +52,25 @@ public class KeyStoreManager {
             keyGenerator.init(parameterSpec);
             return keyGenerator.generateKey();
         } catch (Throwable t) {
-            // Fallback para ambiente de teste unitário na JVM onde AndroidKeyStore não existe
-            if (cachedFallbackKey == null) {
-                try {
-                    KeyGenerator fallbackGen = KeyGenerator.getInstance("AES");
-                    fallbackGen.init(256);
-                    cachedFallbackKey = fallbackGen.generateKey();
-                } catch (Exception e) {
-                    byte[] dummyBytes = new byte[32];
-                    new SecureRandom().nextBytes(dummyBytes);
-                    cachedFallbackKey = new SecretKeySpec(dummyBytes, "AES");
-                }
-            }
-            return cachedFallbackKey;
+            // No aparelho, falha do Keystore NÃO pode virar chave efêmera: os dados cifrados ficariam
+            // ilegíveis após reiniciar o app, em silêncio. Propaga, e quem chama decide (SecureStore não grava).
+            throw new IllegalStateException("Falha no Android Keystore: " + t, t);
         }
+    }
+
+    /** Chave em memória, somente para a JVM dos testes de unidade (onde não existe AndroidKeyStore). */
+    private static synchronized SecretKey fallbackKey() {
+        if (cachedFallbackKey == null) {
+            try {
+                KeyGenerator fallbackGen = KeyGenerator.getInstance("AES");
+                fallbackGen.init(256);
+                cachedFallbackKey = fallbackGen.generateKey();
+            } catch (Exception e) {
+                byte[] dummyBytes = new byte[32];
+                new SecureRandom().nextBytes(dummyBytes);
+                cachedFallbackKey = new SecretKeySpec(dummyBytes, "AES");
+            }
+        }
+        return cachedFallbackKey;
     }
 }

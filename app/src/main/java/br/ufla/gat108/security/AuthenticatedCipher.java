@@ -1,7 +1,6 @@
 package br.ufla.gat108.security;
 
 import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
 
@@ -24,12 +23,16 @@ public class AuthenticatedCipher {
      */
     public static byte[] encrypt(byte[] plaintext) throws Exception {
         SecretKey key = KeyStoreManager.getOrCreateSecretKey();
-        byte[] iv = new byte[GCM_IV_LENGTH_BYTES];
-        new SecureRandom().nextBytes(iv);
 
+        // O IV é gerado pelo PROVEDOR, não por nós: chaves do Android Keystore exigem cifragem randomizada e
+        // rejeitam IV fornecido pelo chamador (InvalidAlgorithmParameterException). O IV continua sendo
+        // aleatório e único a cada chamada, só que sorteado dentro do provedor; lemos com getIV().
         Cipher cipher = Cipher.getInstance(TRANSFORMATION);
-        GCMParameterSpec parameterSpec = new GCMParameterSpec(GCM_TAG_LENGTH_BITS, iv);
-        cipher.init(Cipher.ENCRYPT_MODE, key, parameterSpec);
+        cipher.init(Cipher.ENCRYPT_MODE, key);
+        byte[] iv = cipher.getIV();
+        if (iv == null || iv.length != GCM_IV_LENGTH_BYTES) {
+            throw new IllegalStateException("Provedor devolveu IV inesperado");
+        }
 
         byte[] ciphertext = cipher.doFinal(plaintext);
 

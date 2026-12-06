@@ -138,7 +138,7 @@ public class LeaderClusterer implements RoutineLearningContract {
             return new RoutinePrediction(
                     false,
                     0.5,
-                    Double.POSITIVE_INFINITY,
+                    9999.0, // sentinela "sem referência": RoutinePrediction rejeita valores não finitos
                     null,
                     "Nenhum padrão de rotina aprendido até o momento"
             );

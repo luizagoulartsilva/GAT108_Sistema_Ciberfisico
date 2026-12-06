@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#1976D2</color>
     <color name="primary_dark">#0D47A1</color>
@@ -13,4 +13,25 @@
     <color name="log_bg">#F0F2F5</color>
     <color name="log_text">#1A1A1A</color>
     <color name="log_border">#D0D4DC</color>
+
+    <!-- estados do painel: fundo + texto, sempre em par com contraste -->
+    <color name="state_stopped_bg">#ECEFF1</color>
+    <color name="state_stopped_fg">#37474F</color>
+    <color name="state_ok_bg">#E8F5E9</color>
+    <color name="state_ok_fg">#1B5E20</color>
+    <color name="state_warn_bg">#FFF3CD</color>
+    <color name="state_warn_fg">#664D03</color>
+    <color name="state_danger_bg">#FFE0E0</color>
+    <color name="state_danger_fg">#7F0000</color>
+    <color name="state_danger_track">#F5B5B5</color>
+    <color name="state_info_bg">#E3F2FD</color>
+    <color name="state_info_fg">#0D47A1</color>
+    <color name="state_alert_bg">#C62828</color>
+    <color name="state_alert_fg">#FFFFFF</color>
+    <color name="status_ok_solid">#2E7D32</color>
+    <color name="alert_solid">#C62828</color>
+
+    <color name="wave_line">#1976D2</color>
+    <color name="wave_grid">#9E9E9E</color>
+    <color name="wave_threshold">#D32F2F</color>
 </resources>

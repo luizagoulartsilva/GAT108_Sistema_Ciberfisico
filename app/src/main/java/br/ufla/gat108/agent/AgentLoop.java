@@ -15,15 +15,29 @@ public class AgentLoop implements AgentContract {
 
     private final InferenceEngine primaryEngine;
     private final InferenceEngine fallbackEngine;
-    private String lastUsedEngineName = "None";
+    private volatile String lastUsedEngineName = "None";
+    private final int corroborationWindowSamples;
+    private final double corroborationThreshold;
 
     public AgentLoop() {
         this(null, new RuleEngine());
     }
 
     public AgentLoop(InferenceEngine primaryEngine, InferenceEngine fallbackEngine) {
+        this(primaryEngine, fallbackEngine, 10, 20.0);
+    }
+
+    /**
+     * @param corroborationWindowSamples quantas amostras recentes a validação consulta em busca do pico de impacto
+     *                                   (padrão 10; um motor que decide ~2 s após o impacto precisa de janela maior)
+     * @param corroborationThreshold     |a| mínima, em m/s², para corroborar uma queda (padrão 20)
+     */
+    public AgentLoop(InferenceEngine primaryEngine, InferenceEngine fallbackEngine,
+                     int corroborationWindowSamples, double corroborationThreshold) {
         this.primaryEngine = primaryEngine;
         this.fallbackEngine = fallbackEngine != null ? fallbackEngine : new RuleEngine();
+        this.corroborationWindowSamples = Math.max(1, corroborationWindowSamples);
+        this.corroborationThreshold = corroborationThreshold;
     }
 
     @Override
@@ -99,14 +113,14 @@ public class AgentLoop implements AgentContract {
     private Event validateCandidate(Event candidate, Track track) {
         if (candidate.type() == Event.EventType.FALL) {
             // Valida se há pico de aceleração nos sensores corroborando o evento de queda
-            List<Fix> window = track.getLatestWindow(Math.min(10, track.size()));
+            List<Fix> window = track.getLatestWindow(Math.min(corroborationWindowSamples, track.size()));
             boolean hasImpactCorroboration = false;
             for (Fix f : window) {
                 double ax = f.reading().accelerationX();
                 double ay = f.reading().accelerationY();
                 double az = f.reading().accelerationZ();
                 double mag = Math.sqrt(ax * ax + ay * ay + az * az);
-                if (mag >= 20.0) { // Limiar mínimo de corroboração física
+                if (mag >= corroborationThreshold) { // Limiar mínimo de corroboração física
                     hasImpactCorroboration = true;
                     break;
                 }

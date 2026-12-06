@@ -80,3 +80,42 @@
 - **Consequências:** A imobilidade e permanência em postos conhecidos é predita com métricas de validação out-of-sample ($> 90\%$ F1-Score) sem alocação dinâmica no laço principal de inferência.
 - **Decidido por:** Luiza Goulart Silva, em 02/11/2026.
 
+## D-11 - Alerta por SMS: unica excecao consciente ao "nenhum byte sai do aparelho"
+- **Data:** 02/12/2026
+- **Decisao:** Apos queda confirmada sem resposta no prazo (ou pedido manual de ajuda), o app envia um SMS com a ultima posicao GNSS valida aos contatos que o proprio trabalhador cadastrou. E o unico caminho de saida de dado de localizacao.
+- **Alternativas consideradas:** (a) nunca enviar nada e so alertar localmente; (b) intent de SMS que exige toque do usuario; (c) servidor/nuvem de alertas.
+- **Motivo:** (a) e (b) falham exatamente no caso de uso (trabalhador inconsciente nao toca em nada); (c) violaria a tese de soberania e a LGPD. SMS usa a rede da operadora, nao ha servidor intermediario nem conexao IP do app, e o destinatario e escolhido pelo titular do dado. Contatos e nome ficam cifrados em repouso (AES-GCM, chave no Keystore).
+- **Consequencias:** A inspecao de trafego IP continua mostrando zero envio. O relatorio deve declarar que a posicao sai por SMS apenas neste fluxo, que o conteudo e ASCII sem dado alem de nome, hora e coordenada, e que a rede de SMS nao e cifrada fim a fim (modelo de ameaca, Cap. 9). Cenarios simulados e o "modo ensaio" nunca enviam SMS. Sem contatos ou sem permissao, o app registra "alerta NAO enviado" em vez de falhar em silencio.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-12 - Motor deterministico por assinatura de queda (SignatureRuleEngine)
+- **Data:** 02/12/2026
+- **Decisao:** Em campo o agente usa `SignatureRuleEngine`: impacto + (queda livre opcional) + imobilidade pos-impacto numa janela ancorada no impacto. O `RuleEngine` original permanece intacto como linha de base da comparacao da Cap. 10.
+- **Alternativas consideradas:** manter o limiar de uma amostra do `RuleEngine`; usar o `LocalEngine`; calcular a imobilidade sobre as leituras reescritas pelo WLS.
+- **Motivo:** O limiar de uma amostra perde a queda se essa unica amostra for descartada (tabela de sensibilidade: 0/10 com 10% de perda) e dispara em qualquer batida. Reescrever a janela pelo WLS foi descartado: com v GNSS fixando v' = 0 o ajuste forca |a| -> g e apaga a variancia que mede a imobilidade; por isso a reconciliacao entra como filtro de erro grosseiro e as estatisticas usam as leituras brutas sobreviventes. Pico isolado sem queda livre e sem vizinhos elevados e tratado como erro de sensor.
+- **Consequencias:** A decisao sai ~2,1 s apos o impacto (0,6 s de acomodacao + 1,5 s de imobilidade). Limiares (28 / 18 m/s2, 4 m/s2, variancia 0,6) sao de partida e precisam ser calibrados com quedas reais; o relatorio deve dizer que os cenarios sinteticos nao os validam. `AgentLoop` ganhou janela e limiar de corroboracao configuraveis (padrao inalterado: 10 amostras, 20 m/s2).
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-13 - Fluxo de confirmacao "voce esta bem?"
+- **Data:** 02/12/2026
+- **Decisao:** O prazo e o envio do alerta vivem em `FallMonitor`/`CheckInSession` (tarefa T3 do servico), nao na Activity. A tela `CheckInActivity` e a notificacao de tela cheia apenas observam e respondem. Prazo configuravel (15/30/60 s, padrao 30 s).
+- **Alternativas consideradas:** dialogo dentro da MainActivity; temporizador na Activity.
+- **Motivo:** A queda real ocorre com o aparelho no bolso e a tela bloqueada; um dialogo na Activity nao aparece e um temporizador na Activity morre com ela. Parar o monitoramento durante a confirmacao dispara o alerta em vez de engolir o acidente.
+- **Consequencias:** Limitacao declarada: se o processo for morto pelo sistema durante a contagem, o alerta nao sai (START_STICKY recria o servico, mas nao a contagem). Android 14 exige permitir "tela cheia" nas configuracoes do app para o aviso sobre o bloqueio.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-14 - Correcoes na aquisicao e no servico
+- **Data:** 02/12/2026
+- **Decisao:** (1) copiar os valores do `SensorEvent` no callback; (2) reter o evento de maior |a| entre duas leituras de 50 Hz; (3) acuracia de velocidade padrao 1,0 m/s quando o GNSS nao informa (hasSpeedAccuracy); (4) `scheduleAtFixedRate` no lugar de `scheduleWithFixedDelay`; (5) remover os listeners de acelerometro e GPS em `onDestroy`; (6) WakeLock sem prazo, liberado em `onDestroy`; (7) T1 e T3 em threads separadas com prioridade monotonica; (8) `allowBackup=false`; (9) `AuthenticatedCipher` deixa o provedor gerar o IV (`getIV()`) e `KeyStoreManager` so usa chave em memoria quando o AndroidKeyStore NAO existe (JVM dos testes).
+- **Alternativas consideradas:** manter o comportamento anterior.
+- **Motivo:** (1) o Android reaproveita o objeto do evento; (2) um impacto dura 20 a 60 ms e a leitura de "ultimo evento" a 50 Hz pode pular o pico; (3) `getSpeedAccuracyMetersPerSecond()` devolve 0 quando nao informado, o que daria peso infinito ao GNSS no WLS; (4) "WithFixedDelay" soma a execucao ao periodo e deriva; (5) os sensores continuavam ligados apos parar; (6) o WakeLock de 35 min existia para o ensaio e faria o detector parar sozinho; (8) dado pessoal cifrado com chave do Keystore nao e restauravel de qualquer forma. (9) chaves do Android Keystore exigem cifragem randomizada e rejeitam IV fornecido pelo chamador (`Caller-provided IV not permitted`): a cifra original so funcionava na JVM, onde caia numa chave em memoria; no aparelho, nenhum contato nem nome de operador era gravado. O fallback silencioso para chave efemera tambem foi removido do caminho do aparelho, pois tornaria os dados ilegiveis apos reiniciar o app.
+- **Consequencias:** O retem-pico enviesa levemente |a| para cima em caminhada (maximo de poucos eventos por leitura). A bateria sofre mais com o WakeLock continuo; `PowerPolicy` (Anexo H) nao foi implementada.
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-15 - Tabela de tarefas medida e laboratorio de cenarios
+- **Data:** 02/12/2026
+- **Decisao:** A tabela de tarefas da tela vem do `Profiler` (media, p99, maximo, jitter) e o tempo de resposta e calculado por `RateMonotonicAnalyzer`; os valores fixos anteriores foram removidos. Cenarios sinteticos (queda, tropeco, pico isolado, caminhada) com semente fixa percorrem o mesmo caminho do dado real.
+- **Alternativas consideradas:** manter a tabela estatica; testar somente com quedas reais.
+- **Motivo:** "Ci medido, nao afirmado" (Cap. 6); quedas reais sao dificeis de repetir e perigosas, e os cenarios tornam o ensaio reproduzivel (Cap. 5).
+- **Consequencias:** Ci = maximo observado (estimativa conservadora, nao prova de WCET); analise uniprocessador sem bloqueio. Os cenarios sao aproximacoes fisicas, nao dados reais, e devem ser rotulados como simulacao no relatorio e na apresentacao. Corrigido tambem `LeaderClusterer.predict()` (distancia infinita sem cluster aprendido lancava excecao).
+- **Decidido por:** proposto com assistencia de IA em 02/12/2026; **a confirmar por Luiza Goulart Silva**.
