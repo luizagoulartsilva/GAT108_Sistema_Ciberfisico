@@ -80,7 +80,10 @@ public final class FallMonitor {
     private String bannerHeadline = "";
     private String bannerDetail = "";
     private long bannerUntilMs;
+    /** Última posição REAL do GNSS. Amostras de cenário simulado nunca a sobrescrevem. */
     private LocationEvidence lastLocation;
+    /** Posição dos cenários simulados (só para alertas marcados como [SIMULAÇÃO]). */
+    private LocationEvidence simLocation;
     private String lastAlert = "Nenhum alerta enviado";
     private long lastTickMs = -1;
     private long stationaryMs;
@@ -101,8 +104,8 @@ public final class FallMonitor {
         this.engine = new SignatureRuleEngine(reconciler);
         this.modelEngine = modelEngine;
         // janela de corroboração = o buffer inteiro; a decisão sai ~2 s depois do impacto.
-        // Limiar 15 m/s² = menor pico que o modelo considera (queda lenta/desmaio).
-        this.agent = new AgentLoop(modelEngine, engine, Math.max(1, track.capacity()), modelEngine != null ? 15.0 : 18.0);
+        // Corroboração física: 18 m/s², como na AV1 (com 15 m/s² o app ficou sensível demais no aparelho real).
+        this.agent = new AgentLoop(modelEngine, engine, Math.max(1, track.capacity()), 18.0);
         this.agent.setBudgetMs(50);
         this.agent.setShadowFallback(true);
         this.snapshot = MonitorSnapshot.stopped(track.capacity());
@@ -218,7 +221,12 @@ public final class FallMonitor {
         double lat = latest.reading().latitude();
         double lon = latest.reading().longitude();
         if (LocationEvidence.isValid(lat, lon)) {
-            lastLocation = new LocationEvidence(lat, lon, latest.reading().positionAccuracyMeters(), latest.timestampMillis());
+            LocationEvidence here = new LocationEvidence(lat, lon, latest.reading().positionAccuracyMeters(), latest.timestampMillis());
+            if (simulated) {
+                simLocation = here;
+            } else {
+                lastLocation = here;
+            }
         }
 
         try {
@@ -271,7 +279,7 @@ public final class FallMonitor {
         FallListener fl = fallListener;
         if (fl != null) {
             try {
-                fl.onFall(decision.occurredAtMillis(), session.peakMs2(), lastLocation, simulated);
+                fl.onFall(decision.occurredAtMillis(), session.peakMs2(), locationFor(simulated), simulated);
             } catch (RuntimeException e) {
                 log("Aviso à frota falhou (ignorado): " + e.getMessage(), nowMs);
             }
@@ -293,7 +301,7 @@ public final class FallMonitor {
         }
         AlertRequest.Cause cause = outcome == CheckInSession.Phase.HELP_REQUESTED
                 ? AlertRequest.Cause.MANUAL_HELP : AlertRequest.Cause.TIMEOUT;
-        AlertRequest req = new AlertRequest(cause, s.impactAtMs(), s.peakMs2(), lastLocation, nowMs, s.simulated());
+        AlertRequest req = new AlertRequest(cause, s.impactAtMs(), s.peakMs2(), locationFor(s.simulated()), nowMs, s.simulated());
         AlertResult res;
         try {
             res = callbacks.dispatchAlert(req);
@@ -364,7 +372,15 @@ public final class FallMonitor {
         double speed = latest == null ? 0 : latest.reading().speedMetersPerSecond();
         snapshot = new MonitorSnapshot(st, headline, detail, magNow, peak, speed, before, after, gross,
                 agent.getLastUsedEngineName(), track.size(), track.capacity(), remaining, timeoutMs,
-                session != null ? session.simulated() : simulated, lastLocation, learning, lastAlert);
+                session != null ? session.simulated() : simulated, locationFor(session != null ? session.simulated() : simulated), learning, lastAlert);
+    }
+
+    /** Alerta real usa só a posição real; alerta simulado usa a do cenário (ou a real, se não houver). */
+    private LocationEvidence locationFor(boolean sim) {
+        if (sim && simLocation != null) {
+            return simLocation;
+        }
+        return lastLocation;
     }
 
     private void log(String msg, long nowMs) {

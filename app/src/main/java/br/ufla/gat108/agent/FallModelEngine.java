@@ -27,6 +27,16 @@ public final class FallModelEngine implements InferenceEngine {
     private FallModel cached;
     private long cachedStamp = -1;
     private volatile double lastProbability = Double.NaN;
+    private volatile boolean fieldVeto;
+
+    /** Veto físico de campo: pico mínimo de impacto (m/s², ~2 g). */
+    public static final double VETO_MIN_PEAK = 20.0;
+    /** Veto físico de campo: mudança mínima de postura entre antes e depois do impacto (graus). */
+    public static final double VETO_MIN_ORIENT_DEG = 30.0;
+    /** Veto físico de campo: queda livre mínima (ms) quando o pico não é forte por si só. */
+    public static final double VETO_MIN_FREEFALL_MS = 60.0;
+    /** Veto físico de campo: pico que dispensa a queda livre (o mesmo limiar do RuleEngine da AV1). */
+    public static final double VETO_STRONG_PEAK = 28.0;
 
     public FallModelEngine(File modelFile) {
         this.modelFile = modelFile;
@@ -45,6 +55,28 @@ public final class FallModelEngine implements InferenceEngine {
     public FallModel currentModel() { return model(); }
     public double lastProbability() { return lastProbability; }
     public boolean isPaused() { return paused; }
+
+    /**
+     * Liga o veto físico usado no aparelho real. O modelo foi treinado só com dados sintéticos e, no celular,
+     * confundia "girar/apoiar o aparelho com força" com queda lenta. Com o veto, o modelo só declara QUEDA se
+     * houver impacto ≥ 20 m/s², mudança de postura ≥ 30° E (queda livre ≥ 60 ms OU pico ≥ 28 m/s²).
+     */
+    public void setFieldVeto(boolean on) { fieldVeto = on; }
+    public boolean fieldVeto() { return fieldVeto; }
+
+    /** null = fisicamente plausível; senão, o motivo do veto. */
+    static String vetoReason(FallFeatures.Candidate c) {
+        if (c.peak() < VETO_MIN_PEAK) {
+            return String.format(Locale.US, "pico %.1f < %.0f m/s²", c.peak(), VETO_MIN_PEAK);
+        }
+        if (c.orientChangeDeg() < VETO_MIN_ORIENT_DEG) {
+            return String.format(Locale.US, "postura mudou só %.0f° (< %.0f°)", c.orientChangeDeg(), VETO_MIN_ORIENT_DEG);
+        }
+        if (c.freeFallMs() < VETO_MIN_FREEFALL_MS && c.peak() < VETO_STRONG_PEAK) {
+            return String.format(Locale.US, "sem queda livre (%.0f ms) e pico %.1f < %.0f m/s²", c.freeFallMs(), c.peak(), VETO_STRONG_PEAK);
+        }
+        return null;
+    }
     public String pauseReason() { return pauseReason; }
 
     /** Pausa pedida pela malha térmica (proteção do aparelho). */
@@ -116,6 +148,14 @@ public final class FallModelEngine implements InferenceEngine {
             }
             String desc = String.format(Locale.US, "pico %.1f m/s², queda livre %.0f ms, var pós %.2f, orient. %.0f°",
                     best.peak(), best.freeFallMs(), best.postVar(), best.orientChangeDeg());
+            String veto = fieldVeto && bestP >= mdl.fallThreshold() ? vetoReason(best) : null;
+            if (veto != null) {
+                // vetado = o modelo se abstém e o piso determinístico (SignatureRuleEngine) decide sozinho
+                JSONObject v = new JSONObject();
+                v.put("motivo", ToolCatalog.clip(String.format(Locale.US, "Modelo p=%.2f vetado (%s): %s", bestP, veto, desc)));
+                v.put("confianca", ToolCatalog.round(bestP));
+                return ToolCatalog.call(ToolCatalog.ABSTER, v);
+            }
             if (bestP >= mdl.fallThreshold()) {
                 JSONObject a = new JSONObject();
                 a.put("pico_ms2", ToolCatalog.round(Math.min(best.peak(), ToolCatalog.MAX_PHYSICAL_ACCEL)));

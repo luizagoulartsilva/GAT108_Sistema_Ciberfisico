@@ -150,6 +150,13 @@ public final class BlindTrial {
         m.put("SignatureRuleEngine (determinístico)", () -> loop(null, new SignatureRuleEngine(new KinematicReconciler())));
         m.put("Modelo logístico (sozinho)", () -> loop(null, new FallModelEngine(modelFile)));
         m.put("Modelo + piso determinístico (app)", () -> loop(new FallModelEngine(modelFile), new SignatureRuleEngine(new KinematicReconciler())));
+        m.put("Modelo + veto físico + piso (app no celular)", () -> {
+            FallModelEngine e = new FallModelEngine(modelFile);
+            e.setFieldVeto(true);
+            AgentLoop a = new AgentLoop(e, new SignatureRuleEngine(new KinematicReconciler()), 500, 18.0);
+            a.setBudgetMs(0);
+            return a;
+        });
         return m;
     }
 

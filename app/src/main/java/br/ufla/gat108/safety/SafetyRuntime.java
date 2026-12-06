@@ -50,6 +50,10 @@ public final class SafetyRuntime {
     public static final String MODEL_FILE = "modelo_queda.json";
 
     private final FallModelEngine modelEngine = new FallModelEngine(null);
+    {
+        // no aparelho real o modelo sintético passa pelo veto físico (ver FallModelEngine.setFieldVeto)
+        modelEngine.setFieldVeto(true);
+    }
     private final FallMonitor monitor = new FallMonitor(track, new KinematicReconciler(), profiler, modelEngine);
     private final ThermalGovernor thermal = new ThermalGovernor();
     private volatile double thermalSimOffsetC;

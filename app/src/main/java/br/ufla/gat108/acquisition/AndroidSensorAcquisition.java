@@ -39,8 +39,39 @@ public class AndroidSensorAcquisition implements AcquisitionContract, SensorEven
 
     private final AtomicReference<Location> lastLocation = new AtomicReference<>();
 
+    /** Uma posição mais nova só substitui a atual se não for muito pior (ver {@link #isBetter}). */
     public void updateLocation(Location location) {
-        lastLocation.set(location);
+        if (location == null) {
+            return;
+        }
+        lastLocation.getAndUpdate(cur -> isBetter(location, cur) ? location : cur);
+    }
+
+    /** Idade máxima de uma posição boa antes de aceitarmos qualquer posição mais nova, mesmo menos precisa. */
+    static final long STALE_FIX_MS = 30_000L;
+
+    /**
+     * Critério clássico do Android: aceita a nova posição se não há posição, se a atual está velha (> 30 s),
+     * ou se a nova é tão ou mais precisa. Evita que um fix de rede de ~1 km substitua um fix de GPS de 5 m.
+     */
+    static boolean isBetter(Location candidate, Location current) {
+        if (current == null) {
+            return true;
+        }
+        long ageDeltaMs = (candidate.getElapsedRealtimeNanos() - current.getElapsedRealtimeNanos()) / 1_000_000L;
+        if (ageDeltaMs > STALE_FIX_MS) {
+            return true;
+        }
+        if (ageDeltaMs < -STALE_FIX_MS) {
+            return false;
+        }
+        float ca = candidate.hasAccuracy() ? candidate.getAccuracy() : Float.MAX_VALUE;
+        float cu = current.hasAccuracy() ? current.getAccuracy() : Float.MAX_VALUE;
+        if (ca <= cu) {
+            return true;
+        }
+        // um pouco menos precisa, mas mais nova e do mesmo provedor: aceita (acompanha o movimento)
+        return ageDeltaMs > 0 && ca <= cu * 1.5f && String.valueOf(candidate.getProvider()).equals(String.valueOf(current.getProvider()));
     }
 
     @Override

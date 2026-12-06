@@ -139,7 +139,23 @@ public class SensorService extends Service {
                 }
             };
             try {
+                // Semente: última posição conhecida recente (o GPS a frio leva de segundos a minutos para o 1º fix).
+                for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+                    try {
+                        Location last = locationManager.getLastKnownLocation(p);
+                        if (last != null && android.os.SystemClock.elapsedRealtimeNanos() - last.getElapsedRealtimeNanos() < 120_000_000_000L) {
+                            acquisition.updateLocation(last);
+                        }
+                    } catch (IllegalArgumentException ignored) {
+                        // provedor inexistente no aparelho
+                    }
+                }
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, locationListener);
+                // Rede (Wi-Fi/células) como reserva em ambiente fechado, onde o GPS não tem fix.
+                // A seleção em AndroidSensorAcquisition nunca deixa um fix de rede pior substituir um GPS bom.
+                if (locationManager.getAllProviders().contains(LocationManager.NETWORK_PROVIDER)) {
+                    locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 5000, 0, locationListener);
+                }
             } catch (SecurityException ignored) {
                 // Permissão deve ser concedida pela UI
             }
