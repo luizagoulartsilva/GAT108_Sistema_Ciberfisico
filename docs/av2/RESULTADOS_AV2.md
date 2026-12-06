@@ -4,7 +4,7 @@ Medidos no computador de desenvolvimento (JVM 21, 4 núcleos), com o mesmo códi
 Regerar: compile as classes do app, rode `docs/av2/Av2Evidencias.java` e depois `python docs/av2/gerar_graficos_av2.py`.
 No celular, os botões **Ensaio cego** e **Medir speedup** repetem as medições no aparelho.
 
-Testes de JVM: **84 de 84 passando** (`./gradlew :app:testDebugUnitTest`).
+Testes de JVM: **85 de 85 passando** (`./gradlew :app:testDebugUnitTest`).
 
 ## Cap. 8 — catálogo, validador e modelo substituível
 - Catálogo: 4 ferramentas com esquema JSON (`dados/catalogo_ferramentas.json`), incluindo `declarar_evidencia_insuficiente`.
@@ -23,12 +23,28 @@ Testes de JVM: **84 de 84 passando** (`./gradlew :app:testDebugUnitTest`).
 | RuleEngine AV1 (limiar 28 m/s²) | 17 | 17 | 249 | 117 | 66,5 % | 50,0 % | 12,7 % | 20,2 % |
 | SignatureRuleEngine (determinístico) | 81 | 0 | 266 | 53 | 86,8 % | 100,0 % | 60,4 % | 75,3 % |
 | Modelo logístico (sozinho) | 98 | 10 | 256 | 36 | 88,5 % | 90,7 % | 73,1 % | 81,0 % |
-| **Modelo + piso determinístico (app)** | 100 | 10 | 256 | 34 | 89,0 % | 90,9 % | 74,6 % | 82,0 % |
+| Modelo + piso determinístico (AV2 original) | 100 | 10 | 256 | 34 | 89,0 % | 90,9 % | 74,6 % | 82,0 % |
+| **Modelo + veto físico + piso (app no celular)** | 83 | 0 | 266 | 51 | 87,3 % | 100,0 % | 61,9 % | 76,5 % |
 
 Leitura: o modelo **agregou sensibilidade** (+14 p.p., pega 1/3 das quedas lentas que a regra perde) e **perdeu precisão**
 (10 falsos positivos, todos em "deitar rápido", fisicamente indistinguível de queda lenta só pelo acelerômetro).
 Para segurança do trabalhador, o falso positivo custa uma confirmação "você está bem?"; o falso negativo custa o socorro.
 Limitação: dados sintéticos; nenhuma queda real.
+
+**Ajuste de campo (06/12/2026, teste no moto g54).** No aparelho real, girar o celular e apoiá-lo com força gerava
+alertas pelo modelo (o mesmo tipo de falso positivo de "deitar rápido"). O app passou a usar um **veto físico**: o modelo
+só declara queda com pico ≥ 20 m/s², mudança de postura ≥ 30° e (queda livre ≥ 60 ms ou pico ≥ 28 m/s²); vetado, ele se
+abstém e decide o SignatureRuleEngine. A corroboração física voltou a 18 m/s² (AV1). Resultado (última linha da tabela):
+**0 falsos positivos** e sensibilidade 61,9 % (acima do determinístico sozinho, abaixo do modelo sem veto). Escolha
+consciente: no campo, alarme falso por manusear o celular faz o trabalhador desligar o app.
+`FieldVetoTest`: 20 repetições de "girar e apoiar o celular" → **4 alertas sem veto, 0 com veto**; a queda simulada
+continua detectada. A linha nova veio da saída do `BlindTrialAndSpeedupTest` (ainda não está em `dados/ensaio_cego.csv`
+nem nas figuras).
+
+**Localização do SMS (mesma data).** Cenários simulados sem fix de GPS usavam a posição padrão (Lavras) e essa posição
+podia ir no SMS de uma queda real. Agora a posição simulada fica separada da real; o app usa também a localização por
+rede como reserva, parte da última posição conhecida (< 2 min) e só troca de posição por outra tão precisa quanto ela
+(ou se a atual tiver mais de 30 s). O SMS informa precisão e idade da posição.
 
 ## Cap. 10 — speedup medido (5 repetições por configuração, 200 cenários)
 

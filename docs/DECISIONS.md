@@ -151,3 +151,11 @@
 - **Motivo:** o enunciado pede metricas nos dois motores e speedup medido com dispersao.
 - **Consequencias:** os dados sao sinteticos; o "cego" e de separacao (o modelo nunca viu as sementes de avaliacao), nao de origem. O speedup do relatorio foi medido no computador de desenvolvimento (4 nucleos); o botao "Medir speedup" repete no aparelho.
 - **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
+
+## D-20 - Veto fisico do modelo e localizacao do SMS no aparelho real
+- **Data:** 06/12/2026
+- **Decisao:** no app, o modelo logistico so declara queda com pico >= 20 m/s², mudanca de postura >= 30° e (queda livre >= 60 ms ou pico >= 28 m/s²); vetado, abstem-se e decide o SignatureRuleEngine. Corroboracao fisica volta a 18 m/s². Posicao de cenario simulado separada da posicao real; localizacao por rede como reserva, ultima posicao conhecida (< 2 min) e troca de posicao so por outra tao precisa (ou se a atual tiver > 30 s).
+- **Alternativas consideradas:** subir o limiar de probabilidade do modelo; retreinar com dados de manuseio (nao ha dados reais); desligar o modelo no aparelho.
+- **Motivo:** no teste com o moto g54, girar/apoiar o celular gerava alertas e o SMS saiu com posicao longe da real.
+- **Consequencias:** ensaio cego do app passa a 0 falsos positivos e sensibilidade 61,9 % (antes 10 FP e 74,6 %). `FieldVetoTest` cobre o caso de manuseio. Precisao do GPS em campo ainda a confirmar no aparelho.
+- **Decidido por:** proposto com assistencia de IA em 06/12/2026; **a confirmar por Luiza Goulart Silva**.
